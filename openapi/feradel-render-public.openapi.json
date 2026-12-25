@@ -1,0 +1,4330 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FeraRender API",
+    "version": "1.0.0",
+    "description": "Externally supported public and partner API operations. Authentication and permissions still apply."
+  },
+  "servers": [
+    {
+      "url": "https://render.feradel.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/templates": {
+      "post": {
+        "operationId": "render_post_templates",
+        "summary": "POST controller.createOrUpdate",
+        "description": "Implements controller.createOrUpdate in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "render_get_templates",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/resource": {
+      "post": {
+        "operationId": "render_post_templatesResource",
+        "summary": "POST controller.resourceCreateOrUpdate",
+        "description": "Implements controller.resourceCreateOrUpdate in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateResourceMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/r/i/{uuid}": {
+      "post": {
+        "operationId": "render_post_templatesRIUuid}",
+        "summary": "POST controller.register",
+        "description": "Implements controller.register in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateRegisterRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/i/{uuid}/compile": {
+      "post": {
+        "operationId": "render_post_templatesIUuidCompile",
+        "summary": "POST controller.compile",
+        "description": "Implements controller.compile in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateRenderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/i/{uuid}/scan": {
+      "post": {
+        "operationId": "render_post_templatesIUuidScan",
+        "summary": "POST controller.scan",
+        "description": "Implements controller.scan in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateRenderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/i/{uuid}/validate": {
+      "post": {
+        "operationId": "render_post_templatesIUuidValidate",
+        "summary": "POST controller.validate",
+        "description": "Implements controller.validate in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateRenderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/i/{uuid}/assignments": {
+      "put": {
+        "operationId": "render_put_templatesIUuidAssignments",
+        "summary": "PUT controller.replaceAssignments",
+        "description": "Implements controller.replaceAssignments in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenderCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "render_get_templatesIUuidAssignments",
+        "summary": "GET controller.assignments",
+        "description": "Implements controller.assignments in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/g": {
+      "get": {
+        "operationId": "render_get_templatesG",
+        "summary": "GET controller.global",
+        "description": "Implements controller.global in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/i/{uuid}": {
+      "get": {
+        "operationId": "render_get_templatesIUuid}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "render_delete_templatesIUuid}",
+        "summary": "DELETE controller.destroy",
+        "description": "Implements controller.destroy in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/i/{uuid}/compilation": {
+      "get": {
+        "operationId": "render_get_templatesIUuidCompilation",
+        "summary": "GET controller.compilation",
+        "description": "Implements controller.compilation in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/n/{name}": {
+      "get": {
+        "operationId": "render_get_templatesNName}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "Exact owner-scoped resource name.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/template-components/validate": {
+      "post": {
+        "operationId": "render_post_templateComponentsValidate",
+        "summary": "POST controller.validate",
+        "description": "Implements controller.validate in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "template-components"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenderCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/template-components": {
+      "post": {
+        "operationId": "render_post_templateComponents",
+        "summary": "POST controller.create",
+        "description": "Implements controller.create in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "template-components"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenderCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "render_get_templateComponents",
+        "summary": "GET controller.list",
+        "description": "Implements controller.list in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "template-components"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/template-components/i/{uuid}": {
+      "get": {
+        "operationId": "render_get_templateComponentsIUuid}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "template-components"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "render_put_templateComponentsIUuid}",
+        "summary": "PUT controller.update",
+        "description": "Implements controller.update in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "template-components"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenderCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "render_delete_templateComponentsIUuid}",
+        "summary": "DELETE controller.destroy",
+        "description": "Implements controller.destroy in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "template-components"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/datasets": {
+      "post": {
+        "operationId": "render_post_datasets",
+        "summary": "Create or process datasets",
+        "description": "Implements s.save in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "datasets"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DatasetMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "render_get_datasets",
+        "summary": "Get datasets",
+        "description": "Implements s.list in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "datasets"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/datasets/i/{uuid}": {
+      "get": {
+        "operationId": "render_get_datasetsIUuid}",
+        "summary": "Get datasets i uuid",
+        "description": "Implements s.get in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "datasets"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "render_put_datasetsIUuid}",
+        "summary": "Update datasets i uuid",
+        "description": "Implements s.save in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "datasets"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DatasetMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "render_delete_datasetsIUuid}",
+        "summary": "DELETE s.destroy",
+        "description": "Implements s.destroy in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "datasets"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/datasets/i/{uuid}/tree": {
+      "get": {
+        "operationId": "render_get_datasetsIUuidTree",
+        "summary": "Get datasets i uuid tree",
+        "description": "Implements s.tree in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "datasets"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/datasets/i/{uuid}/validate": {
+      "post": {
+        "operationId": "render_post_datasetsIUuidValidate",
+        "summary": "POST s.validate",
+        "description": "Implements s.validate in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "datasets"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenderCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/datasets/i/{uuid}/infer": {
+      "post": {
+        "operationId": "render_post_datasetsIUuidInfer",
+        "summary": "POST s.infer",
+        "description": "Implements s.infer in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "datasets"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DatasetInferRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/field-mappings": {
+      "get": {
+        "operationId": "render_get_fieldMappings",
+        "summary": "Get field mappings",
+        "description": "Implements s.list in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "field-mappings"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "render_post_fieldMappings",
+        "summary": "Create or process field mappings",
+        "description": "Implements s.save in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "field-mappings"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MappingMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/field-mappings/i/{uuid}": {
+      "put": {
+        "operationId": "render_put_fieldMappingsIUuid}",
+        "summary": "Update field mappings i uuid",
+        "description": "Implements s.save in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "field-mappings"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MappingMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "render_delete_fieldMappingsIUuid}",
+        "summary": "DELETE s.destroy",
+        "description": "Implements s.destroy in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "field-mappings"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/field-mappings/resolve": {
+      "post": {
+        "operationId": "render_post_fieldMappingsResolve",
+        "summary": "POST s.resolve",
+        "description": "Implements s.resolve in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "field-mappings"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MappingResolveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/field-mappings/suggest": {
+      "post": {
+        "operationId": "render_post_fieldMappingsSuggest",
+        "summary": "POST s.resolve",
+        "description": "Implements s.resolve in the API implementation. The authenticated administration boundary enforces owner/product permission and maintains documented templates, components, datasets, mappings, assignments, validation, and compilation state.",
+        "tags": [
+          "field-mappings"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MappingResolveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pdf/document": {
+      "post": {
+        "operationId": "render_post_pdfDocument",
+        "summary": "POST controller.make",
+        "description": "Implements controller.make in the API implementation. The authenticated render boundary enforces CAN.RENDER, validates bounded safe source content, and returns only the documented binary or base64 representation without exposing renderer credentials.",
+        "tags": [
+          "Rendering"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateRenderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pdf/html": {
+      "post": {
+        "operationId": "render_post_pdfHtml",
+        "summary": "POST controller.make",
+        "description": "Implements controller.make in the API implementation. The authenticated render boundary enforces CAN.RENDER, validates bounded safe source content, and returns only the documented binary or base64 representation without exposing renderer credentials.",
+        "tags": [
+          "Rendering"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HtmlPdfRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The PDF renderer returned an empty document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pdf/forms/fields": {
+      "post": {
+        "operationId": "render_post_pdfFormsFields",
+        "summary": "POST controller.fields",
+        "description": "Implements controller.fields in the API implementation. The authenticated render boundary enforces CAN.RENDER, validates bounded safe source content, and returns only the documented binary or base64 representation without exposing renderer credentials.",
+        "tags": [
+          "Rendering"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateRenderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pdf/forms": {
+      "post": {
+        "operationId": "render_post_pdfForms",
+        "summary": "POST controller.make",
+        "description": "Implements controller.make in the API implementation. The authenticated render boundary enforces CAN.RENDER, validates bounded safe source content, and returns only the documented binary or base64 representation without exposing renderer credentials.",
+        "tags": [
+          "Rendering"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateRenderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Filled PDF bytes when PDF is requested, otherwise JSON with Base64 PDF.",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "Requested response content type is unsupported.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The PDF fill renderer returned no usable document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pdf/docx/docx/pdf": {
+      "post": {
+        "operationId": "render_post_pdfDocxDocxPdf",
+        "summary": "POST controller.docxToPdf",
+        "description": "Implements controller.docxToPdf in the API implementation. The authenticated render boundary enforces CAN.RENDER, validates bounded safe source content, and returns only the documented binary or base64 representation without exposing renderer credentials.",
+        "tags": [
+          "Rendering"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "DOCX multipart conversion upload.",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "DOCX file to convert; global upload middleware limits files to 50 MiB."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Converted PDF attachment.",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "description": "Sanitized PDF output filename.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Conversion-Engine": {
+                "description": "Converter engine identifier when supplied.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Conversion-Engine-Version": {
+                "description": "Converter engine version when supplied.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Upload or DOCX validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER or product access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "DOCX conversion input is unsupported or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected conversion failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The isolated conversion process failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/docx/package": {
+      "post": {
+        "operationId": "render_post_docxPackage",
+        "summary": "POST controller.makePackage",
+        "description": "Implements controller.makePackage in the API implementation. The authenticated render boundary enforces CAN.RENDER, validates bounded safe source content, and returns only the documented binary or base64 representation without exposing renderer credentials.",
+        "tags": [
+          "Rendering"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocxPackageRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/docx": {
+      "post": {
+        "operationId": "render_post_docx",
+        "summary": "POST controller.make",
+        "description": "Implements controller.make in the API implementation. The authenticated render boundary enforces CAN.RENDER, validates bounded safe source content, and returns only the documented binary or base64 representation without exposing renderer credentials.",
+        "tags": [
+          "Rendering"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateRenderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "DOCX attachment by default, or JSON/base64 metadata when metadata=true.",
+            "content": {
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "description": "Attachment filename for binary mode.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/xml": {
+      "post": {
+        "operationId": "render_post_xml",
+        "summary": "POST controller.make",
+        "description": "Implements controller.make in the API implementation. The authenticated render boundary enforces CAN.RENDER, validates bounded safe source content, and returns only the documented binary or base64 representation without exposing renderer credentials.",
+        "tags": [
+          "Rendering"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Operation-specific JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/XmlTransformRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Render handler completed and returned its resource, validation, compilation, transformation, or base64 document representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, XML/XSLT/HTML/package safety, mapping, or required-field rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "CAN.RENDER, edit permission, managed-product, owner, or lifecycle sender access is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped template, component, dataset, mapping, or compilation was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Compilation, transformation, persistence, archive, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenderError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TemplateMutation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Template owner; defaults to the authenticated user/instance context."
+          },
+          "category": {
+            "type": "string",
+            "description": "Template category."
+          },
+          "name": {
+            "type": "string",
+            "description": "Owner-scoped template name."
+          },
+          "caption": {
+            "type": "string",
+            "description": "Display caption."
+          },
+          "fileName": {
+            "type": "string",
+            "description": "Suggested output filename."
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Template metadata is feature-owned and stored as supplied."
+          },
+          "output": {
+            "type": "string",
+            "description": "Output mode such as PDF or DOCX package."
+          },
+          "content": {
+            "type": "string",
+            "description": "Template source content."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "FULL",
+              "COMPOSITE"
+            ],
+            "description": "Full source or component-composed template mode."
+          },
+          "datasetUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Optional dataset definition."
+          },
+          "basePackageUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Optional base OpenXML package component."
+          },
+          "bodyComponentUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Optional body component."
+          }
+        }
+      },
+      "RenderResult": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the operation completed."
+          },
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Affected render resource UUID."
+          },
+          "name": {
+            "type": "string",
+            "description": "Output or resource name."
+          },
+          "contentType": {
+            "type": "string",
+            "description": "Media type of the base64 output."
+          },
+          "contentBase64": {
+            "type": "string",
+            "format": "byte",
+            "description": "Base64-encoded PDF or DOCX bytes."
+          },
+          "Base64": {
+            "type": "string",
+            "format": "byte",
+            "description": "Legacy base64 PDF field."
+          },
+          "result": {
+            "type": "string",
+            "description": "Serialized direct XSLT transformation result."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Ordered render administration resources."
+          }
+        }
+      },
+      "RenderError": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false,
+            "description": "Indicates rendering or administration failed."
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Stable stage or service code when available."
+          },
+          "message": {
+            "type": "string",
+            "description": "Safe developer-readable failure."
+          },
+          "error": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Structured safe stage details."
+          }
+        }
+      },
+      "TemplateResourceMutation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "template",
+          "name",
+          "content"
+        ],
+        "properties": {
+          "template": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Owning template UUID."
+          },
+          "name": {
+            "type": "string",
+            "description": "Resource filename."
+          },
+          "content": {
+            "type": "string",
+            "format": "byte",
+            "description": "Base64 resource bytes."
+          }
+        }
+      },
+      "TemplateRegisterRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Source template UUID; path UUID takes precedence."
+          },
+          "parentUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Legacy alias for the source template UUID."
+          },
+          "name": {
+            "type": "string",
+            "description": "Unique name for the registered copy."
+          },
+          "caption": {
+            "type": "string",
+            "description": "Caption for the registered copy."
+          }
+        }
+      },
+      "TemplateRenderRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "xml"
+        ],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Template owner; defaults to authenticated identity."
+          },
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Template UUID; provide UUID or name."
+          },
+          "name": {
+            "type": "string",
+            "description": "Template name; provide name or UUID."
+          },
+          "xml": {
+            "type": "string",
+            "description": "XML source data."
+          },
+          "metadata": {
+            "type": "boolean",
+            "description": "For DOCX, return JSON/base64 metadata instead of binary."
+          },
+          "asPdf": {
+            "type": "boolean",
+            "description": "For DOCX, request PDF conversion when supported."
+          }
+        }
+      },
+      "RenderCommand": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Template, component, dataset, or mapping UUID."
+          },
+          "owner": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Owner UUID used to scope template lookup and rendering."
+          },
+          "name": {
+            "type": "string",
+            "description": "Resource or output filename."
+          },
+          "xml": {
+            "type": "string",
+            "description": "XML source data supplied to XSLT/template processing."
+          },
+          "xsl": {
+            "type": "string",
+            "description": "XSLT source used only by the direct XML transform operation."
+          },
+          "html": {
+            "type": "string",
+            "maxLength": 10485760,
+            "description": "Self-contained sanitized HTML; executable/external content is forbidden."
+          },
+          "metadata": {
+            "type": "boolean",
+            "description": "When true, DOCX returns JSON/base64 metadata instead of binary attachment."
+          },
+          "package": {
+            "type": "string",
+            "maxLength": 20971520,
+            "description": "Literal OpenXML package manifest with safe required parts and no executable/external content."
+          }
+        }
+      },
+      "DatasetMutation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Owner-scoped dataset name."
+          },
+          "caption": {
+            "type": "string",
+            "description": "Display caption."
+          },
+          "description": {
+            "type": "string",
+            "description": "Developer description."
+          },
+          "rootPath": {
+            "type": "string",
+            "description": "Root path used by dataset tree consumers."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether the dataset is selectable."
+          },
+          "schema": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Dataset schema is user-authored JSON and recursively variable."
+          },
+          "sampleData": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Sample data follows the user-authored dataset schema."
+          }
+        }
+      },
+      "DatasetInferRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sampleData"
+        ],
+        "properties": {
+          "sampleData": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Inference accepts arbitrary representative JSON data."
+          }
+        }
+      },
+      "MappingMutation": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "placeholder",
+          "xpath"
+        ],
+        "properties": {
+          "placeholder": {
+            "type": "string",
+            "description": "Source placeholder normalized for owner-scoped lookup."
+          },
+          "xpath": {
+            "type": "string",
+            "description": "Absolute XPath or supported function expression."
+          }
+        }
+      },
+      "MappingResolveRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "placeholder": {
+            "type": "string",
+            "description": "One placeholder to resolve."
+          },
+          "placeholders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ordered placeholders to resolve."
+          }
+        }
+      },
+      "HtmlPdfRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "html"
+        ],
+        "properties": {
+          "html": {
+            "type": "string",
+            "maxLength": 10485760,
+            "description": "Self-contained HTML without executable or external content."
+          },
+          "name": {
+            "type": "string",
+            "description": "Sanitized output filename; `.pdf` is added when absent."
+          }
+        }
+      },
+      "DocxPackageRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "package"
+        ],
+        "properties": {
+          "package": {
+            "type": "string",
+            "maxLength": 20971520,
+            "description": "Literal OpenXML manifest with 4-80 safe non-executable parts."
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 20971520,
+            "description": "Legacy alias for package."
+          },
+          "xml": {
+            "type": "string",
+            "description": "XML source data; defaults to `<data/>`."
+          },
+          "name": {
+            "type": "string",
+            "description": "Sanitized DOCX filename."
+          }
+        }
+      },
+      "XmlTransformRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "xml",
+          "xsl"
+        ],
+        "properties": {
+          "xml": {
+            "type": "string",
+            "description": "XML source document."
+          },
+          "xsl": {
+            "type": "string",
+            "description": "XSLT stylesheet compiled for this request."
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "authToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-auth-token",
+        "description": "FeraAuth JWT followed by managed-product and operation-specific render permissions."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "templates",
+      "description": "Owner-scoped FeraRender templates administration, validation, compilation, and resolution operations."
+    },
+    {
+      "name": "template-components",
+      "description": "Owner-scoped FeraRender template-components administration, validation, compilation, and resolution operations."
+    },
+    {
+      "name": "datasets",
+      "description": "Owner-scoped FeraRender datasets administration, validation, compilation, and resolution operations."
+    },
+    {
+      "name": "field-mappings",
+      "description": "Owner-scoped FeraRender field-mappings administration, validation, compilation, and resolution operations."
+    },
+    {
+      "name": "Rendering",
+      "description": "Authenticated PDF, DOCX, OpenXML, HTML, and XML transformation operations with bounded inputs."
+    }
+  ]
+}
+

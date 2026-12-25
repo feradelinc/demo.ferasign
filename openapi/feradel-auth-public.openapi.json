@@ -1,0 +1,2979 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FeraAuth API",
+    "version": "1.0.0",
+    "description": "Externally supported public and partner API operations. Authentication and permissions still apply."
+  },
+  "servers": [
+    {
+      "url": "https://auth.feradel.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/auth/challenge/pre": {
+      "post": {
+        "operationId": "auth_post_authChallengePre",
+        "summary": "Inspect available authentication challenge channels",
+        "description": "Implements controller.preChallenge in the API implementation. This public identity boundary applies the documented field validation, safe credential responses, source-IP checks, rate limits, and delivery behavior without requiring an existing session.",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/auth/challenge/send": {
+      "post": {
+        "operationId": "auth_post_authChallengeSend",
+        "summary": "Issue an email or SMS authentication challenge",
+        "description": "Implements controller.sendChallenge in the API implementation. This public identity boundary applies the documented field validation, safe credential responses, source-IP checks, rate limits, and delivery behavior without requiring an existing session.",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The challenge was persisted and delivered by email or SMS.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChallengeReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Email, channel, phone, account, or request fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "A challenge was issued for the account less than 30 seconds ago.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Email or SMS delivery failed and the undelivered challenge was cleared.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/auth/challenge/verify": {
+      "post": {
+        "operationId": "auth_post_authChallengeVerify",
+        "summary": "Verify an authentication challenge code",
+        "description": "Implements controller.verifyChallenge in the API implementation. This public identity boundary applies the documented field validation, safe credential responses, source-IP checks, rate limits, and delivery behavior without requiring an existing session.",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChallengeVerification"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/auth/verify/session": {
+      "get": {
+        "operationId": "auth_get_authVerifySession",
+        "summary": "Verify the current authenticated session",
+        "description": "Implements controller.verify in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/caldav/verify": {
+      "post": {
+        "operationId": "auth_post_authCaldavVerify",
+        "summary": "Verify CalDAV credentials for an instance",
+        "description": "Implements controller.verifyCaldav in the API implementation. This machine-to-machine identity boundary validates the documented service credential and instance-scoped permission before returning authorization facts.",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/verify/token": {
+      "post": {
+        "operationId": "auth_post_authVerifyToken",
+        "summary": "Verify a password-reset token",
+        "description": "Implements controller.token in the API implementation. This public identity boundary applies the documented field validation, safe credential responses, source-IP checks, rate limits, and delivery behavior without requiring an existing session.",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "417": {
+            "description": "The password-reset token has expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/auth/local": {
+      "post": {
+        "operationId": "auth_post_authLocal",
+        "summary": "Authenticate for a local application redirect",
+        "description": "Implements controller.local in the API implementation. This public identity boundary applies the documented field validation, safe credential responses, source-IP checks, rate limits, and delivery behavior without requiring an existing session.",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/auth": {
+      "post": {
+        "operationId": "auth_post_auth",
+        "summary": "Create an authenticated FeraAuth session",
+        "description": "Implements controller.login in the API implementation. This public identity boundary applies the documented field validation, safe credential responses, source-IP checks, rate limits, and delivery behavior without requiring an existing session.",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Credentials, source IP, target instance, and CAN.LOGIN permission were accepted and a session JWT was issued.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthToken"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Credentials, whitelist, instance, or login permission are invalid without disclosing which identity fact exists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The identity or session store could not complete authentication.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          },
+          {}
+        ]
+      }
+    },
+    "/api/v1/auth/reset": {
+      "post": {
+        "operationId": "auth_post_authReset",
+        "summary": "Request a password-reset message",
+        "description": "Implements controller.reset in the API implementation. This public identity boundary applies the documented field validation, safe credential responses, source-IP checks, rate limits, and delivery behavior without requiring an existing session.",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The configured FeraEmail or SMS provider did not accept delivery.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/auth/change": {
+      "post": {
+        "operationId": "auth_post_authChange",
+        "summary": "Change a password with a reset token",
+        "description": "Implements controller.change in the API implementation. This public identity boundary applies the documented field validation, safe credential responses, source-IP checks, rate limits, and delivery behavior without requiring an existing session.",
+        "tags": [
+          "auth"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "417": {
+            "description": "The password-reset token has expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/permissions": {
+      "post": {
+        "operationId": "auth_post_permissions",
+        "summary": "Create or update a permission definition",
+        "description": "Implements controller.createOrUpdate in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "permissions"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "auth_get_permissions",
+        "summary": "List visible permission definitions",
+        "description": "Implements controller.list in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "permissions"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/permissions/check/p/{named}": {
+      "get": {
+        "operationId": "auth_get_permissionsCheckPNamed}",
+        "summary": "Check the current session permission",
+        "description": "Implements controller.check in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "permissions"
+        ],
+        "parameters": [
+          {
+            "name": "named",
+            "in": "path",
+            "required": true,
+            "description": "Route value used to select or filter the named identity operation.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/permissions/check/key/p/{named}": {
+      "get": {
+        "operationId": "auth_get_permissionsCheckKeyPNamed}",
+        "summary": "Check a service API-key permission",
+        "description": "Implements controller.checkApiKey in the API implementation. This machine-to-machine identity boundary validates the documented service credential and instance-scoped permission before returning authorization facts.",
+        "tags": [
+          "permissions"
+        ],
+        "parameters": [
+          {
+            "name": "named",
+            "in": "path",
+            "required": true,
+            "description": "Route value used to select or filter the named identity operation.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/permissions/i/{instance}/n/{name}": {
+      "delete": {
+        "operationId": "auth_delete_permissionsIInstanceNName}",
+        "summary": "Remove a permission from an instance type",
+        "description": "Implements controller.delete in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "permissions"
+        ],
+        "parameters": [
+          {
+            "name": "instance",
+            "in": "path",
+            "required": true,
+            "description": "FeraAuth UUID required by the instance route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "Route value used to select or filter the name identity operation.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/permissions/me": {
+      "get": {
+        "operationId": "auth_get_permissionsMe",
+        "summary": "List permissions for the current principal",
+        "description": "Implements controller.mine in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "permissions"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/permissions/user/i/{uuid}": {
+      "get": {
+        "operationId": "auth_get_permissionsUserIUuid}",
+        "summary": "List an instance user's permissions",
+        "description": "Implements controller.byUser in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "permissions"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraAuth UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/permissions/update/v/{value}/u/{uuid}/n/{name}": {
+      "get": {
+        "operationId": "auth_get_permissionsUpdateVValueUUuidNName}",
+        "summary": "Grant or revoke an instance user permission",
+        "description": "Implements controller.update in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "permissions"
+        ],
+        "parameters": [
+          {
+            "name": "value",
+            "in": "path",
+            "required": true,
+            "description": "Route value used to select or filter the value identity operation.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraAuth UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "Route value used to select or filter the name identity operation.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested instance-scoped user or permission resource does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/actions": {
+      "post": {
+        "operationId": "auth_post_actions",
+        "summary": "Create or update an audit action definition",
+        "description": "Implements controller.createOrUpdate in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "actions"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/actions/record": {
+      "post": {
+        "operationId": "auth_post_actionsRecord",
+        "summary": "Record an authenticated audit action",
+        "description": "Implements controller.record in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "actions"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/settings": {
+      "post": {
+        "operationId": "auth_post_settings",
+        "summary": "Create or update an authentication setting",
+        "description": "Implements controller.createOrUpdate in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "settings"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/settings/n/{named}/v/{visibility}": {
+      "get": {
+        "operationId": "auth_get_settingsNNamedVVisibility}",
+        "summary": "Read an authorized authentication setting",
+        "description": "Implements controller.get in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "settings"
+        ],
+        "parameters": [
+          {
+            "name": "named",
+            "in": "path",
+            "required": true,
+            "description": "Route value used to select or filter the named identity operation.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "visibility",
+            "in": "path",
+            "required": true,
+            "description": "Route value used to select or filter the visibility identity operation.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/instances": {
+      "post": {
+        "operationId": "auth_post_instances",
+        "summary": "Create or update an application instance",
+        "description": "Implements controller.createOrUpdate in the API implementation. This public identity boundary applies the documented field validation, safe credential responses, source-IP checks, rate limits, and delivery behavior without requiring an existing session.",
+        "tags": [
+          "instances"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "get": {
+        "operationId": "auth_get_instances",
+        "summary": "Resolve public application instance settings",
+        "description": "Implements controller.get in the API implementation. This public identity boundary applies the documented field validation, safe credential responses, source-IP checks, rate limits, and delivery behavior without requiring an existing session.",
+        "tags": [
+          "instances"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/users": {
+      "post": {
+        "operationId": "auth_post_users",
+        "summary": "Create or update a FeraAuth user",
+        "description": "Implements controller.createOrUpdate in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/verify": {
+      "post": {
+        "operationId": "auth_post_usersVerify",
+        "summary": "Verify a user's password for an administrator",
+        "description": "Implements controller.verifyCredentials in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/apply": {
+      "post": {
+        "operationId": "auth_post_usersApply",
+        "summary": "Apply a user to an application instance",
+        "description": "Implements controller.apply in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/revoke": {
+      "post": {
+        "operationId": "auth_post_usersRevoke",
+        "summary": "Revoke a user's application instance access",
+        "description": "Implements controller.revoke in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/owner": {
+      "post": {
+        "operationId": "auth_post_usersOwner",
+        "summary": "Grant an instance user's owner permissions",
+        "description": "Implements controller.makeOwner in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/permit": {
+      "post": {
+        "operationId": "auth_post_usersPermit",
+        "summary": "Grant or revoke a named user permission",
+        "description": "Implements controller.permit in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/e/{email}": {
+      "get": {
+        "operationId": "auth_get_usersEEmail}",
+        "summary": "Get a FeraAuth user by email address",
+        "description": "Implements controller.get in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "users"
+        ],
+        "parameters": [
+          {
+            "name": "email",
+            "in": "path",
+            "required": true,
+            "description": "Route value used to select or filter the email identity operation.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested instance-scoped user or permission resource does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/i/{uuid}": {
+      "get": {
+        "operationId": "auth_get_usersIUuid}",
+        "summary": "Get a FeraAuth user by identifier",
+        "description": "Implements controller.get in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "users"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraAuth UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested instance-scoped user or permission resource does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/me": {
+      "get": {
+        "operationId": "auth_get_usersMe",
+        "summary": "Get the current authenticated user",
+        "description": "Implements controller.me in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested instance-scoped user or permission resource does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/p/{page}/s/{size}/o/{order}/{direction}/{search}": {
+      "get": {
+        "operationId": "auth_get_usersPPageSSizeOOrderDirectionSearch}",
+        "summary": "Search users in the current application instance",
+        "description": "Implements controller.search in the API implementation. The x-auth-token middleware verifies the JWT and the service then enforces live-session, instance, and endpoint-specific permission requirements.",
+        "tags": [
+          "users"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "description": "Route value used to select or filter the page identity operation.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "path",
+            "required": true,
+            "description": "Route value used to select or filter the size identity operation.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "order",
+            "in": "path",
+            "required": true,
+            "description": "Route value used to select or filter the order identity operation.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "path",
+            "required": true,
+            "description": "Route value used to select or filter the direction identity operation.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "path",
+            "required": true,
+            "description": "Route value used to select or filter the search identity operation.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraAuth handler completed and returned its identity, permission, session, or administration representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested instance-scoped user or permission resource does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/users/secure-access": {
+      "post": {
+        "operationId": "auth_post_usersSecureAccess",
+        "summary": "Prepare secure access for a survey recipient",
+        "description": "Requires an authenticated live session with EDIT.USER. Locks the existing User row and prepares only accounts with an empty password or an expired pending setup invitation. The login host must identify a managed client-audience instance; for a linked survey recipient, Auth atomically creates a missing tenant assignment and grants only CAN.LOGIN before issuing the invitation. Creates a unique random bcrypt-hashed temporary password when absent, sets resetRequired and passwordSetupStatus, and sends PASSWORD.RESET to the stored account email with a 24-hour token. Existing configured passwords and active setup invitations are preserved, including concurrent retries. Delivery runs after the transaction commits so Auth remains available to the Email service. Delivery failure conditionally restores prior credentials and returns 502. A concurrent in-progress send returns 409 for retry; a crashed send can be retried after a two-minute lease. Completing password setup clears passwordSetupStatus. The optional return URL must match the target instance forward allow-list.",
+        "tags": [
+          "users"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "JSON identity command consumed by the documented handler.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecureAccessRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Setup email accepted, or access was already configured or invited.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecureAccessResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, credentials, instance context, or command fields are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, or references an expired session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks the required instance-scoped permission or administrative grant.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The linked user does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Secure access setup is in progress. Retry after the in-flight send completes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected persistence, delivery, or internal identity failure occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Secure access email delivery failed; credential changes were restored.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChallengeRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Normalized account email used to inspect or issue a challenge."
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "email",
+              "sms"
+            ],
+            "description": "Delivery channel for the six-digit challenge code."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Optional SMS destination normalized to E.164; defaults to the account phone."
+          }
+        }
+      },
+      "AuthSuccess": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the requested identity operation completed."
+          },
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable UUID of the affected identity resource."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Ordered identity administration resources."
+          },
+          "fatal": {
+            "type": "boolean",
+            "description": "Whether the permission result requires the consuming service to stop."
+          },
+          "status": {
+            "type": "integer",
+            "description": "Authorization outcome status embedded for legacy permission consumers."
+          }
+        }
+      },
+      "AuthError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false,
+            "description": "Indicates that FeraAuth rejected or could not complete the request."
+          },
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "message"
+            ],
+            "properties": {
+              "status": {
+                "type": "integer",
+                "minimum": 400,
+                "maximum": 599,
+                "description": "HTTP status selected by the documented controller."
+              },
+              "message": {
+                "type": [
+                  "string",
+                  "object"
+                ],
+                "description": "Safe failure text, or the documented local-login redirect representation for status 308."
+              },
+              "errors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "description": "Field validation failures returned before the controller executes."
+              }
+            },
+            "description": "Structured safe failure details returned by FeraAuth."
+          }
+        }
+      },
+      "ChallengeReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "sent",
+          "expires",
+          "token"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Whether challenge persistence and delivery completed."
+          },
+          "sent": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Server time when the challenge was issued."
+          },
+          "expires": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Time ten minutes after issue when verification stops."
+          },
+          "token": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Opaque challenge transaction UUID paired with the out-of-band code."
+          }
+        }
+      },
+      "ChallengeVerification": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "token",
+          "code"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Challenge transaction UUID returned by challenge/send."
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$",
+            "description": "Six-digit code delivered through the selected channel."
+          }
+        }
+      },
+      "AuthMutation": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "UUID of the user, instance, permission, action, or setting when updating one."
+          },
+          "userUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "FeraAuth user UUID targeted by assignment or permission operations."
+          },
+          "instance": {
+            "type": "string",
+            "format": "uuid",
+            "description": "FeraAuth instance UUID that scopes the operation."
+          },
+          "name": {
+            "type": "string",
+            "description": "Stable permission, action, setting, or instance name."
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Normalized user email for identity operations."
+          }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Normalized account email when password authentication is used."
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "writeOnly": true,
+            "description": "Account password verified with bcrypt when no API key is supplied."
+          },
+          "instance": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Legacy body location for the target instance; canonical login uses the instance header."
+          }
+        }
+      },
+      "AuthToken": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "token"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "writeOnly": true,
+            "description": "Six-hour JWT containing user, session, avatar, phone, and reset-state claims."
+          }
+        }
+      },
+      "SecureAccessRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "userUuid",
+          "loginUrl"
+        ],
+        "description": "Service-authorized password setup for an existing survey recipient. The email address and password are never accepted from the caller.",
+        "properties": {
+          "userUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Existing identity linked to the response."
+          },
+          "loginUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "HTTPS tenant login URL with a registered Auth host."
+          },
+          "next": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional return URL, retained only if allowed by the login instance forward list."
+          }
+        }
+      },
+      "SecureAccessResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "invitationSent"
+        ],
+        "description": "No password or reset token is returned. A false invitationSent means credentials already exist or an unexpired setup invitation is available.",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Access setup completed or was already available."
+          },
+          "invitationSent": {
+            "type": "boolean",
+            "description": "The Email service accepted a new password-change invitation."
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "authToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-auth-token",
+        "description": "Six-hour FeraAuth JWT validated by shared middleware and backed by a live session."
+      },
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key",
+        "description": "Service API key mapped to a special FeraAuth identity and instance-scoped permissions."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "actions",
+      "description": "FeraAuth actions operations traced to mounted route handlers."
+    },
+    {
+      "name": "auth",
+      "description": "FeraAuth auth operations traced to mounted route handlers."
+    },
+    {
+      "name": "instances",
+      "description": "FeraAuth instances operations traced to mounted route handlers."
+    },
+    {
+      "name": "permissions",
+      "description": "FeraAuth permissions operations traced to mounted route handlers."
+    },
+    {
+      "name": "settings",
+      "description": "FeraAuth settings operations traced to mounted route handlers."
+    },
+    {
+      "name": "users",
+      "description": "FeraAuth users operations traced to mounted route handlers."
+    }
+  ]
+}
+

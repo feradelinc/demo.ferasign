@@ -1,0 +1,4686 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FeraFiles API",
+    "version": "1.0.0",
+    "description": "Externally supported public and partner API operations. Authentication and permissions still apply."
+  },
+  "servers": [
+    {
+      "url": "https://files.feradel.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/files/o/{ownerType}/{ownerUuid}/directories": {
+      "get": {
+        "operationId": "files_get_apiV1FilesOOwnerTypeOwnerUuidDirectories",
+        "summary": "List directories in an owner scope",
+        "description": "Implements controller.listDirectories in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by ownerType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the ownerUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns all active directories in the exact owner/context scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectoryListResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/o/{ownerType}/{ownerUuid}/c/{contextType}/{contextUuid}/directories": {
+      "get": {
+        "operationId": "files_get_apiV1FilesOOwnerTypeOwnerUuidCContextTypeContextUuidDirectories",
+        "summary": "List directories in an owner context",
+        "description": "Implements controller.listDirectories in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by ownerType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the ownerUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contextType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by contextType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "contextUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the contextUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns all active directories in the exact owner/context scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectoryListResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/o/{ownerType}/{ownerUuid}": {
+      "get": {
+        "operationId": "files_get_apiV1FilesOOwnerTypeOwnerUuid}",
+        "summary": "List files and directories in an owner scope",
+        "description": "Implements controller.list in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by ownerType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the ownerUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "directoryUuid",
+            "in": "query",
+            "required": false,
+            "description": "Optional directory in the same owner/context scope; omission selects scope root.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the selected directory, breadcrumbs, active child directories, and active files.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileListResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/o/{ownerType}/{ownerUuid}/c/{contextType}/{contextUuid}": {
+      "get": {
+        "operationId": "files_get_apiV1FilesOOwnerTypeOwnerUuidCContextTypeContextUuid}",
+        "summary": "List files and directories in an owner context",
+        "description": "Implements controller.list in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by ownerType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the ownerUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contextType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by contextType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "contextUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the contextUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "directoryUuid",
+            "in": "query",
+            "required": false,
+            "description": "Optional directory in the same owner/context scope; omission selects scope root.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the selected directory, breadcrumbs, active child directories, and active files.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileListResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/o/{ownerType}/{ownerUuid}/download": {
+      "get": {
+        "operationId": "files_get_apiV1FilesOOwnerTypeOwnerUuidDownload",
+        "summary": "Download owner-scope contents as a ZIP archive",
+        "description": "Implements controller.downloadContents in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by ownerType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the ownerUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "directoryUuid",
+            "in": "query",
+            "required": false,
+            "description": "Optional directory in the same owner/context scope; omission selects scope root.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Requested file/content streams as an attachment (scope contents are ZIP archives).",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "description": "Attachment filename from the stored file or generated directory/collection ZIP.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Content-Type": {
+                "description": "Stored file media type or application/zip.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Selection, scope, directory, or UUID validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product or owner/context authorization denied access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "A selected file, directory, or stored object was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Storage or archive streaming failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/o/{ownerType}/{ownerUuid}/c/{contextType}/{contextUuid}/download": {
+      "get": {
+        "operationId": "files_get_apiV1FilesOOwnerTypeOwnerUuidCContextTypeContextUuidDownload",
+        "summary": "Download owner-context contents as a ZIP archive",
+        "description": "Implements controller.downloadContents in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by ownerType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the ownerUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contextType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by contextType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "contextUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the contextUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "directoryUuid",
+            "in": "query",
+            "required": false,
+            "description": "Optional directory in the same owner/context scope; omission selects scope root.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Requested file/content streams as an attachment (scope contents are ZIP archives).",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "description": "Attachment filename from the stored file or generated directory/collection ZIP.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Content-Type": {
+                "description": "Stored file media type or application/zip.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Selection, scope, directory, or UUID validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product or owner/context authorization denied access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "A selected file, directory, or stored object was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Storage or archive streaming failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/o/{ownerType}/{ownerUuid}/directory": {
+      "post": {
+        "operationId": "files_post_apiV1FilesOOwnerTypeOwnerUuidDirectory",
+        "summary": "Create a directory in an owner scope",
+        "description": "Implements controller.createDirectory in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by ownerType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the ownerUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Directory name and optional same-scope parent.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDirectoryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the normalized created or updated directory.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectoryItemResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/o/{ownerType}/{ownerUuid}/c/{contextType}/{contextUuid}/directory": {
+      "post": {
+        "operationId": "files_post_apiV1FilesOOwnerTypeOwnerUuidCContextTypeContextUuidDirectory",
+        "summary": "Create a directory in an owner context",
+        "description": "Implements controller.createDirectory in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by ownerType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the ownerUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contextType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by contextType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "contextUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the contextUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Directory name and optional same-scope parent.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDirectoryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the normalized created or updated directory.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectoryItemResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/o/{ownerType}/{ownerUuid}/upload": {
+      "post": {
+        "operationId": "files_post_apiV1FilesOOwnerTypeOwnerUuidUpload",
+        "summary": "Upload one file to an owner scope",
+        "description": "Implements controller.upload in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by ownerType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the ownerUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Single-file multipart upload and optional metadata.",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Single uploaded file; maximum is configured by FILE_UPLOAD_LIMIT_BYTES and defaults to 1 GiB."
+                  },
+                  "directoryUuid": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Optional containing directory in the same scope."
+                  },
+                  "createdByUuid": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Optional audited uploader UUID; defaults to authenticated actor."
+                  },
+                  "meta": {
+                    "type": "string",
+                    "description": "JSON object containing namespaced file metadata."
+                  },
+                  "contexts": {
+                    "type": "string",
+                    "description": "JSON array of additional context objects."
+                  },
+                  "shares": {
+                    "type": "string",
+                    "description": "JSON array of person UUID and flag share targets."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the normalized created or updated file.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileItemResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/o/{ownerType}/{ownerUuid}/c/{contextType}/{contextUuid}/upload": {
+      "post": {
+        "operationId": "files_post_apiV1FilesOOwnerTypeOwnerUuidCContextTypeContextUuidUpload",
+        "summary": "Upload one file to an owner context",
+        "description": "Implements controller.upload in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by ownerType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the ownerUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contextType",
+            "in": "path",
+            "required": true,
+            "description": "Business namespace kind required by contextType.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "contextUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the contextUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Single-file multipart upload and optional metadata.",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Single uploaded file; maximum is configured by FILE_UPLOAD_LIMIT_BYTES and defaults to 1 GiB."
+                  },
+                  "directoryUuid": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Optional containing directory in the same scope."
+                  },
+                  "createdByUuid": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Optional audited uploader UUID; defaults to authenticated actor."
+                  },
+                  "meta": {
+                    "type": "string",
+                    "description": "JSON object containing namespaced file metadata."
+                  },
+                  "contexts": {
+                    "type": "string",
+                    "description": "JSON array of additional context objects."
+                  },
+                  "shares": {
+                    "type": "string",
+                    "description": "JSON array of person UUID and flag share targets."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the normalized created or updated file.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileItemResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/i/{uuid}/download": {
+      "get": {
+        "operationId": "files_get_apiV1FilesIUuidDownload",
+        "summary": "Download one stored file",
+        "description": "Implements controller.download in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Requested file/content streams as an attachment (scope contents are ZIP archives).",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "description": "Attachment filename from the stored file or generated directory/collection ZIP.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Content-Type": {
+                "description": "Stored file media type or application/zip.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Selection, scope, directory, or UUID validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product or owner/context authorization denied access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "A selected file, directory, or stored object was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Storage or archive streaming failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/download": {
+      "post": {
+        "operationId": "files_post_apiV1FilesDownload",
+        "summary": "Download selected files and directories",
+        "description": "Implements controller.downloadMany in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "At least one file or directory UUID is required semantically.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadSelectionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A single selected file streams with its media type, or multiple entries stream as application/zip.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "description": "Attachment filename from the stored file or generated directory/collection ZIP.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Content-Type": {
+                "description": "Stored file media type or application/zip.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Selection, scope, directory, or UUID validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product or owner/context authorization denied access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "A selected file, directory, or stored object was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Storage or archive streaming failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/i/{uuid}": {
+      "put": {
+        "operationId": "files_put_apiV1FilesIUuid}",
+        "summary": "Rename one stored file",
+        "description": "Implements controller.renameFile in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. Requires EDIT.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. Shared external file references prevent physical deletion. S3 and database commit are not atomic; retries recheck authorization. Requires EDIT.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. File deletion requires the cutover gate and refuses active or unproven legacy references. A durable reservation commits before storage deletion; retries recheck authorization and recover the retained tombstone. Logical deletion does not claim physical erasure.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "x-feradel-file-grant",
+            "in": "header",
+            "required": false,
+            "description": "Backend-only, domain-separated HMAC grant bound to the method, exact URL, instance, authenticated token, canonical request body and current resource metadata. Valid for 30 seconds; never construct this grant in a browser.",
+            "schema": {
+              "type": "string",
+              "maxLength": 12288
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Replacement display name.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the normalized created or updated file.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileItemResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission, lifecycle or backend delegation denied."
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Sharing metadata exceeds the bounded authorization limit."
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication service configuration is unavailable."
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "files_delete_apiV1FilesIUuid}",
+        "summary": "Delete one stored file",
+        "description": "Implements controller.deleteFile in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. Requires DELETE.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. Shared external file references prevent physical deletion. S3 and database commit are not atomic; retries recheck authorization. Requires DELETE.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. File deletion requires the cutover gate and refuses active or unproven legacy references. A durable reservation commits before storage deletion; retries recheck authorization and recover the retained tombstone. Logical deletion does not claim physical erasure.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "x-feradel-file-grant",
+            "in": "header",
+            "required": false,
+            "description": "Backend-only, domain-separated HMAC grant bound to the method, exact URL, instance, authenticated token, canonical request body and current resource metadata. Valid for 30 seconds; never construct this grant in a browser.",
+            "schema": {
+              "type": "string",
+              "maxLength": 12288
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Logical storage deletion completed or an authorized retry returned the existing completion receipt. File tombstone, released references and shares are retained; physical erasure is not verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "uuid",
+                    "fileUuid",
+                    "duplicate",
+                    "deletion",
+                    "protocol"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "uuid": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "fileUuid": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "duplicate": {
+                      "type": "boolean"
+                    },
+                    "protocol": {
+                      "type": "string",
+                      "const": "feradel.file-references.v1"
+                    },
+                    "deletion": {
+                      "type": "object",
+                      "required": [
+                        "logicallyAbsent",
+                        "physicalErasureVerified",
+                        "deleteMarker",
+                        "versionId"
+                      ],
+                      "properties": {
+                        "logicallyAbsent": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "physicalErasureVerified": {
+                          "type": "boolean",
+                          "const": false
+                        },
+                        "deleteMarker": {
+                          "type": "boolean"
+                        },
+                        "versionId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission, lifecycle or backend delegation denied."
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Sharing metadata exceeds the bounded authorization limit."
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Deletion gate is closed or the required authorization service is unavailable."
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/i/{uuid}/move": {
+      "put": {
+        "operationId": "files_put_apiV1FilesIUuidMove",
+        "summary": "Move one file to another directory",
+        "description": "Implements controller.moveFile in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. Requires EDIT.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. Shared external file references prevent physical deletion. S3 and database commit are not atomic; retries recheck authorization. Requires EDIT.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. File deletion requires the cutover gate and refuses active or unproven legacy references. A durable reservation commits before storage deletion; retries recheck authorization and recover the retained tombstone. Logical deletion does not claim physical erasure.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "x-feradel-file-grant",
+            "in": "header",
+            "required": false,
+            "description": "Backend-only, domain-separated HMAC grant bound to the method, exact URL, instance, authenticated token, canonical request body and current resource metadata. Valid for 30 seconds; never construct this grant in a browser.",
+            "schema": {
+              "type": "string",
+              "maxLength": 12288
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Destination directory, or null for scope root.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the normalized created or updated file.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileItemResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission, lifecycle or backend delegation denied."
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Sharing metadata exceeds the bounded authorization limit."
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication service configuration is unavailable."
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/i/{uuid}/meta/activity": {
+      "post": {
+        "operationId": "files_post_apiV1FilesIUuidMetaActivity",
+        "summary": "Append a file activity event",
+        "description": "Implements controller.appendMetaActivity in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. Requires EDIT.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. Shared external file references prevent physical deletion. S3 and database commit are not atomic; retries recheck authorization. Requires EDIT.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. File deletion requires the cutover gate and refuses active or unproven legacy references. A durable reservation commits before storage deletion; retries recheck authorization and recover the retained tombstone. Logical deletion does not claim physical erasure.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "x-feradel-file-grant",
+            "in": "header",
+            "required": false,
+            "description": "Backend-only, domain-separated HMAC grant bound to the method, exact URL, instance, authenticated token, canonical request body and current resource metadata. Valid for 30 seconds; never construct this grant in a browser.",
+            "schema": {
+              "type": "string",
+              "maxLength": 12288
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Activity category or type and optional normalized metadata.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActivityRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the updated file and normalized appended activity.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission, lifecycle or backend delegation denied."
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Sharing metadata exceeds the bounded authorization limit."
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication service configuration is unavailable."
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/directories/i/{uuid}": {
+      "put": {
+        "operationId": "files_put_apiV1FilesDirectoriesIUuid}",
+        "summary": "Rename one file directory",
+        "description": "Implements controller.renameDirectory in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. Requires EDIT.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. Shared external file references prevent physical deletion. S3 and database commit are not atomic; retries recheck authorization. Requires EDIT.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. File deletion requires the cutover gate and refuses active or unproven legacy references. A durable reservation commits before storage deletion; retries recheck authorization and recover the retained tombstone. Logical deletion does not claim physical erasure.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "x-feradel-file-grant",
+            "in": "header",
+            "required": false,
+            "description": "Backend-only, domain-separated HMAC grant bound to the method, exact URL, instance, authenticated token, canonical request body and current resource metadata. Valid for 30 seconds; never construct this grant in a browser.",
+            "schema": {
+              "type": "string",
+              "maxLength": 12288
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Replacement display name.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the normalized created or updated directory.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectoryItemResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission, lifecycle or backend delegation denied."
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Sharing metadata exceeds the bounded authorization limit."
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication service configuration is unavailable."
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "files_delete_apiV1FilesDirectoriesIUuid}",
+        "summary": "Delete an empty file directory",
+        "description": "Implements controller.deleteDirectory in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. Requires DELETE.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. Shared external file references prevent physical deletion. S3 and database commit are not atomic; retries recheck authorization. Requires DELETE.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. File deletion requires the cutover gate and refuses active or unproven legacy references. A durable reservation commits before storage deletion; retries recheck authorization and recover the retained tombstone. Logical deletion does not claim physical erasure.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "x-feradel-file-grant",
+            "in": "header",
+            "required": false,
+            "description": "Backend-only, domain-separated HMAC grant bound to the method, exact URL, instance, authenticated token, canonical request body and current resource metadata. Valid for 30 seconds; never construct this grant in a browser.",
+            "schema": {
+              "type": "string",
+              "maxLength": 12288
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Confirms the deleted file or empty directory UUID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission, lifecycle or backend delegation denied."
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Sharing metadata exceeds the bounded authorization limit."
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication service configuration is unavailable."
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/directories/i/{uuid}/move": {
+      "put": {
+        "operationId": "files_put_apiV1FilesDirectoriesIUuidMove",
+        "summary": "Move one directory within its scope",
+        "description": "Implements controller.moveDirectory in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. Requires EDIT.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. Shared external file references prevent physical deletion. S3 and database commit are not atomic; retries recheck authorization. Requires EDIT.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. File deletion requires the cutover gate and refuses active or unproven legacy references. A durable reservation commits before storage deletion; retries recheck authorization and recover the retained tombstone. Logical deletion does not claim physical erasure.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "x-feradel-file-grant",
+            "in": "header",
+            "required": false,
+            "description": "Backend-only, domain-separated HMAC grant bound to the method, exact URL, instance, authenticated token, canonical request body and current resource metadata. Valid for 30 seconds; never construct this grant in a browser.",
+            "schema": {
+              "type": "string",
+              "maxLength": 12288
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Destination directory, or null for scope root.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the normalized created or updated directory.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectoryItemResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission, lifecycle or backend delegation denied."
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Sharing metadata exceeds the bounded authorization limit."
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication service configuration is unavailable."
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/shares": {
+      "get": {
+        "operationId": "files_get_apiV1FilesShares",
+        "summary": "List shares for a file or directory",
+        "description": "Implements controller.listShares in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "fileUuid",
+            "in": "query",
+            "required": false,
+            "description": "File whose share records are requested; provide fileUuid or directoryUuid.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "directoryUuid",
+            "in": "query",
+            "required": false,
+            "description": "Directory whose share records are requested; provide directoryUuid or fileUuid.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns share rows matching the selected file or directory.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareListResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "files_post_apiV1FilesShares",
+        "summary": "Replace file and directory share targets",
+        "description": "Implements controller.share in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. Requires SHARE.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. Shared external file references prevent physical deletion. S3 and database commit are not atomic; retries recheck authorization. Requires SHARE.FILE and verified private user ownership or an approved backend grant proving tenant/resource authorization. Uploader identity and raw owner/instance headers do not grant access. Authorization and guarded database mutation share a transaction. Moves also authorize the destination. Bulk sharing validates every target before replacing any ACL. File deletion requires the cutover gate and refuses active or unproven legacy references. A durable reservation commits before storage deletion; retries recheck authorization and recover the retained tombstone. Logical deletion does not claim physical erasure.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "fileUuid",
+            "in": "query",
+            "required": false,
+            "description": "File whose share records are requested; provide fileUuid or directoryUuid.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "directoryUuid",
+            "in": "query",
+            "required": false,
+            "description": "Directory whose share records are requested; provide directoryUuid or fileUuid.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "x-feradel-file-grant",
+            "in": "header",
+            "required": false,
+            "description": "Backend-only, domain-separated HMAC grant bound to the method, exact URL, instance, authenticated token, canonical request body and current resource metadata. Valid for 30 seconds; never construct this grant in a browser.",
+            "schema": {
+              "type": "string",
+              "maxLength": 12288
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Complete replacement share targets for selected files and directories.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShareRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Confirms replacement of the selected resources' share sets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Permission, lifecycle or backend delegation denied."
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Sharing metadata exceeds the bounded authorization limit."
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authentication service configuration is unavailable."
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/shared/person/{personUuid}": {
+      "get": {
+        "operationId": "files_get_apiV1FilesSharedPersonPersonUuid}",
+        "summary": "List items shared with a person",
+        "description": "Implements controller.listSharedWithPerson in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "personUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the personUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns active owned or shared directories and files for the selected person.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonItemsResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/owned/person/{personUuid}": {
+      "get": {
+        "operationId": "files_get_apiV1FilesOwnedPersonPersonUuid}",
+        "summary": "List items owned by a person",
+        "description": "Implements controller.listOwnedByPerson in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "personUuid",
+            "in": "path",
+            "required": true,
+            "description": "UUID required by the personUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns active owned or shared directories and files for the selected person.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonItemsResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/scoped-v1/o/{ownerType}/{ownerUuid}/directory/ensure": {
+      "post": {
+        "operationId": "filesPOST_api_v1_files_scoped_v1_o__ownerType___ownerUuid__directory_ensure",
+        "summary": "Ensure an exact scoped directory",
+        "description": "Authorizes the exact owner/context and optional parent directory, then serializes lookup and creation of the requested directory name. Concurrent callers return the same active directory and report whether it was created. Matching names outside the authorized scope do not confer access or ownership. Existing directory contents and references are preserved.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerType in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "parentUuid": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operation completed or the exact prior receipt was returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/DirectoryItemResult"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "scopeProtocol",
+                        "created"
+                      ],
+                      "properties": {
+                        "scopeProtocol": {
+                          "type": "string",
+                          "const": "feradel.file-scope.v1"
+                        },
+                        "created": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid identifier, scope or request body."
+          },
+          "401": {
+            "description": "Missing or invalid authenticated session."
+          },
+          "403": {
+            "description": "Required permission or exact backend delegation was denied."
+          },
+          "404": {
+            "description": "Requested resource is absent."
+          },
+          "409": {
+            "description": "Operation ownership, scope, lifecycle or original receipt conflicts."
+          },
+          "500": {
+            "description": "Internal database or storage operation failed."
+          },
+          "503": {
+            "description": "Required authentication or service configuration is unavailable."
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/scoped-v1/o/{ownerType}/{ownerUuid}/c/{contextType}/{contextUuid}/directory/ensure": {
+      "post": {
+        "operationId": "filesPOST_api_v1_files_scoped_v1_o__ownerType___ownerUuid__c__contextType___contextUuid__directory_ensure",
+        "summary": "Ensure an exact scoped directory",
+        "description": "Authorizes the exact owner/context and optional parent directory, then serializes lookup and creation of the requested directory name. Concurrent callers return the same active directory and report whether it was created. Matching names outside the authorized scope do not confer access or ownership. Existing directory contents and references are preserved.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerType in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contextType",
+            "in": "path",
+            "required": true,
+            "description": "Exact contextType in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "contextUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact contextUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "parentUuid": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operation completed or the exact prior receipt was returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/DirectoryItemResult"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "scopeProtocol",
+                        "created"
+                      ],
+                      "properties": {
+                        "scopeProtocol": {
+                          "type": "string",
+                          "const": "feradel.file-scope.v1"
+                        },
+                        "created": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid identifier, scope or request body."
+          },
+          "401": {
+            "description": "Missing or invalid authenticated session."
+          },
+          "403": {
+            "description": "Required permission or exact backend delegation was denied."
+          },
+          "404": {
+            "description": "Requested resource is absent."
+          },
+          "409": {
+            "description": "Operation ownership, scope, lifecycle or original receipt conflicts."
+          },
+          "500": {
+            "description": "Internal database or storage operation failed."
+          },
+          "503": {
+            "description": "Required authentication or service configuration is unavailable."
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/scoped-v1/o/{ownerType}/{ownerUuid}/directories": {
+      "get": {
+        "operationId": "filesGET_api_v1_files_scoped_v1_o__ownerType___ownerUuid__directories",
+        "summary": "Use explicit scope: List directories in an owner scope",
+        "description": "Implements controller.listDirectories in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. This scoped-v1 registration selects the explicit versioned scope contract. Raw owner and instance headers do not establish resource authority; the same verified permission and ownership rules apply.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerType in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns all active directories in the exact owner/context scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectoryListResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/scoped-v1/o/{ownerType}/{ownerUuid}/c/{contextType}/{contextUuid}/directories": {
+      "get": {
+        "operationId": "filesGET_api_v1_files_scoped_v1_o__ownerType___ownerUuid__c__contextType___contextUuid__directories",
+        "summary": "Use explicit scope: List directories in an owner context",
+        "description": "Implements controller.listDirectories in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. This scoped-v1 registration selects the explicit versioned scope contract. Raw owner and instance headers do not establish resource authority; the same verified permission and ownership rules apply.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerType in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contextType",
+            "in": "path",
+            "required": true,
+            "description": "Exact contextType in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "contextUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact contextUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns all active directories in the exact owner/context scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectoryListResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/scoped-v1/o/{ownerType}/{ownerUuid}": {
+      "get": {
+        "operationId": "filesGET_api_v1_files_scoped_v1_o__ownerType___ownerUuid_",
+        "summary": "Use explicit scope: List files and directories in an owner scope",
+        "description": "Implements controller.list in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. This scoped-v1 registration selects the explicit versioned scope contract. Raw owner and instance headers do not establish resource authority; the same verified permission and ownership rules apply.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerType in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "directoryUuid",
+            "in": "query",
+            "required": false,
+            "description": "Optional directory in the same owner/context scope; omission selects scope root.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the selected directory, breadcrumbs, active child directories, and active files.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileListResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/scoped-v1/o/{ownerType}/{ownerUuid}/c/{contextType}/{contextUuid}": {
+      "get": {
+        "operationId": "filesGET_api_v1_files_scoped_v1_o__ownerType___ownerUuid__c__contextType___contextUuid_",
+        "summary": "Use explicit scope: List files and directories in an owner context",
+        "description": "Implements controller.list in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. This scoped-v1 registration selects the explicit versioned scope contract. Raw owner and instance headers do not establish resource authority; the same verified permission and ownership rules apply.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerType in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contextType",
+            "in": "path",
+            "required": true,
+            "description": "Exact contextType in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "contextUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact contextUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "directoryUuid",
+            "in": "query",
+            "required": false,
+            "description": "Optional directory in the same owner/context scope; omission selects scope root.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the selected directory, breadcrumbs, active child directories, and active files.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileListResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/scoped-v1/o/{ownerType}/{ownerUuid}/directory": {
+      "post": {
+        "operationId": "filesPOST_api_v1_files_scoped_v1_o__ownerType___ownerUuid__directory",
+        "summary": "Use explicit scope: Create a directory in an owner scope",
+        "description": "Implements controller.createDirectory in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. This scoped-v1 registration selects the explicit versioned scope contract. Raw owner and instance headers do not establish resource authority; the same verified permission and ownership rules apply.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerType in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Directory name and optional same-scope parent.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDirectoryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the normalized created or updated directory.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectoryItemResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/scoped-v1/o/{ownerType}/{ownerUuid}/c/{contextType}/{contextUuid}/directory": {
+      "post": {
+        "operationId": "filesPOST_api_v1_files_scoped_v1_o__ownerType___ownerUuid__c__contextType___contextUuid__directory",
+        "summary": "Use explicit scope: Create a directory in an owner context",
+        "description": "Implements controller.createDirectory in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. This scoped-v1 registration selects the explicit versioned scope contract. Raw owner and instance headers do not establish resource authority; the same verified permission and ownership rules apply.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "ownerType",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerType in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "ownerUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact ownerUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "contextType",
+            "in": "path",
+            "required": true,
+            "description": "Exact contextType in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "contextUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact contextUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Directory name and optional same-scope parent.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDirectoryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Returns the normalized created or updated directory.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectoryItemResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/scoped-v1/shares": {
+      "get": {
+        "operationId": "filesGET_api_v1_files_scoped_v1_shares",
+        "summary": "Use explicit scope: List shares for a file or directory",
+        "description": "Implements controller.listShares in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. This scoped-v1 registration selects the explicit versioned scope contract. Raw owner and instance headers do not establish resource authority; the same verified permission and ownership rules apply.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "fileUuid",
+            "in": "query",
+            "required": false,
+            "description": "File whose share records are requested; provide fileUuid or directoryUuid.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "directoryUuid",
+            "in": "query",
+            "required": false,
+            "description": "Directory whose share records are requested; provide directoryUuid or fileUuid.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns share rows matching the selected file or directory.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareListResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/scoped-v1/shared/person/{personUuid}": {
+      "get": {
+        "operationId": "filesGET_api_v1_files_scoped_v1_shared_person__personUuid_",
+        "summary": "Use explicit scope: List items shared with a person",
+        "description": "Implements controller.listSharedWithPerson in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. This scoped-v1 registration selects the explicit versioned scope contract. Raw owner and instance headers do not establish resource authority; the same verified permission and ownership rules apply.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "personUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact personUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns active owned or shared directories and files for the selected person.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonItemsResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/files/scoped-v1/owned/person/{personUuid}": {
+      "get": {
+        "operationId": "filesGET_api_v1_files_scoped_v1_owned_person__personUuid_",
+        "summary": "Use explicit scope: List items owned by a person",
+        "description": "Implements controller.listOwnedByPerson in the API implementation. The route authenticates the caller, enforces managed-product and owner/context scope, validates UUIDs and fields, records the action, and never exposes storage credentials. This scoped-v1 registration selects the explicit versioned scope contract. Raw owner and instance headers do not establish resource authority; the same verified permission and ownership rules apply.",
+        "tags": [
+          "Files"
+        ],
+        "parameters": [
+          {
+            "name": "personUuid",
+            "in": "path",
+            "required": true,
+            "description": "Exact personUuid in the authorized stored resource scope.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns active owned or shared directories and files for the selected person.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonItemsResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, scope, move-cycle, non-empty directory, or selection rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session or lifecycle HMAC authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Owner/context, managed-product, or lifecycle sender authorization failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped file, directory, share, or context was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, storage, lifecycle acknowledgment, or internal processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilesError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DirectoryListResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "scope",
+          "items"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Indicates that the operation completed successfully."
+          },
+          "scope": {
+            "$ref": "#/components/schemas/FileScope",
+            "description": "Exact owner/context namespace selected by path parameters."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DirectoryItem"
+            },
+            "description": "All active directories ordered by path and name."
+          }
+        }
+      },
+      "FilesError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false,
+            "description": "Indicates that the file operation failed."
+          },
+          "message": {
+            "type": "string",
+            "description": "Optional safe top-level failure text used by delete."
+          },
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "integer",
+                "description": "Stable service logging code for the operation family."
+              },
+              "category": {
+                "type": "string",
+                "description": "Service log category, normally Files."
+              },
+              "message": {
+                "type": "string",
+                "description": "Safe developer-readable failure condition."
+              }
+            },
+            "description": "Structured service error containing the operation-family logging code and safe message."
+          }
+        }
+      },
+      "FileListResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "scope",
+          "directory",
+          "breadcrumbs",
+          "directories",
+          "files",
+          "items"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Indicates that the operation completed successfully."
+          },
+          "scope": {
+            "$ref": "#/components/schemas/FileScope",
+            "description": "Exact owner/context namespace selected by path parameters."
+          },
+          "directory": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DirectoryItem"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Selected directory, or null for scope root."
+          },
+          "breadcrumbs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Breadcrumb"
+            },
+            "description": "Home-to-current-directory path."
+          },
+          "directories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DirectoryItem"
+            },
+            "description": "Active child directories ordered by name."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileItem"
+            },
+            "description": "Active files ordered by name, including context-linked files."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/DirectoryItem"
+                },
+                {
+                  "$ref": "#/components/schemas/FileItem"
+                }
+              ]
+            },
+            "description": "Directories followed by files in display order."
+          }
+        }
+      },
+      "CreateDirectoryRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Requested directory name; conflicts are resolved to a unique name in the same parent."
+          },
+          "parentUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Parent directory in the same scope; null creates a root directory."
+          }
+        }
+      },
+      "DirectoryItemResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "item"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Indicates that the operation completed successfully."
+          },
+          "item": {
+            "$ref": "#/components/schemas/DirectoryItem",
+            "description": "Created or updated normalized directory."
+          }
+        }
+      },
+      "FileItemResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "item"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Indicates that the operation completed successfully."
+          },
+          "item": {
+            "$ref": "#/components/schemas/FileItem",
+            "description": "Created or updated normalized file."
+          }
+        }
+      },
+      "DownloadSelectionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "File UUIDs to stream or include in the archive."
+          },
+          "directories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Directory UUIDs to include recursively in the archive."
+          }
+        }
+      },
+      "RenameRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Requested file or directory display name."
+          }
+        }
+      },
+      "MoveRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "directoryUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Destination directory in the same scope; null moves to scope root."
+          }
+        }
+      },
+      "ActivityRequest": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Activity category; category or type is required semantically."
+          },
+          "type": {
+            "type": "string",
+            "description": "Activity type; category or type is required semantically."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Optional occurrence time."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Optional concise caption."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Optional detail text."
+          },
+          "dedupeKey": {
+            "type": "string",
+            "description": "Optional producer deduplication key."
+          },
+          "referenceUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional related business resource UUID."
+          },
+          "relatedFileUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional second related file UUID."
+          },
+          "actorPersonUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional actor person UUID."
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Producer-specific activity metadata."
+          }
+        }
+      },
+      "ActivityResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "item",
+          "event"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Indicates that the operation completed successfully."
+          },
+          "item": {
+            "$ref": "#/components/schemas/FileItem",
+            "description": "Updated file containing the appended metadata activity."
+          },
+          "event": {
+            "$ref": "#/components/schemas/FileActivity",
+            "description": "Normalized activity appended to the file metadata."
+          }
+        }
+      },
+      "DeleteResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "uuid"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Indicates that the operation completed successfully."
+          },
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Deleted file or directory UUID."
+          },
+          "message": {
+            "type": "string",
+            "description": "Present when the database row was removed after its S3 object was already absent."
+          }
+        }
+      },
+      "ShareListResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "items"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Indicates that the operation completed successfully."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileShare"
+            },
+            "description": "Shares matching the fileUuid or directoryUuid query."
+          }
+        }
+      },
+      "ShareRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "shares"
+        ],
+        "properties": {
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Files whose complete share sets are replaced."
+          },
+          "directories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Directories whose complete share sets are replaced."
+          },
+          "shares": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "personUuid"
+              ],
+              "properties": {
+                "personUuid": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Person receiving access."
+                },
+                "flags": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Permission bit flags; omitted values become zero."
+                }
+              }
+            },
+            "description": "Replacement recipients applied to every selected file and directory."
+          }
+        }
+      },
+      "SuccessResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Indicates that the operation completed successfully."
+          }
+        }
+      },
+      "PersonItemsResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "personUuid",
+          "directories",
+          "files",
+          "items"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Indicates that the operation completed successfully."
+          },
+          "personUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Person whose owned or shared items were requested."
+          },
+          "directories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DirectoryItem"
+            },
+            "description": "Matching active directories."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileItem"
+            },
+            "description": "Matching active files."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/DirectoryItem"
+                },
+                {
+                  "$ref": "#/components/schemas/FileItem"
+                }
+              ]
+            },
+            "description": "Combined matching directory and file collection."
+          }
+        }
+      },
+      "FileScope": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ownerType",
+          "ownerUuid"
+        ],
+        "properties": {
+          "ownerType": {
+            "type": "string",
+            "description": "Business owner kind used as the primary authorization namespace."
+          },
+          "ownerUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Business owner UUID used as the primary authorization namespace."
+          },
+          "contextType": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional business context kind nested under the owner."
+          },
+          "contextUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Optional business context UUID nested under the owner."
+          }
+        }
+      },
+      "DirectoryItem": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable directory UUID."
+          },
+          "name": {
+            "type": "string",
+            "description": "Unique directory name within its parent and scope."
+          },
+          "parentUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Parent directory UUID or null for root."
+          },
+          "path": {
+            "type": "string",
+            "description": "Materialized scope-relative directory path."
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Directory nesting depth."
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Recursive content size in bytes."
+          }
+        }
+      },
+      "Breadcrumb": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "uuid",
+          "name",
+          "path"
+        ],
+        "properties": {
+          "uuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Directory UUID, or null for the synthetic Home breadcrumb."
+          },
+          "name": {
+            "type": "string",
+            "description": "Directory or synthetic Home label."
+          },
+          "path": {
+            "type": "string",
+            "description": "Materialized scope-relative path at this breadcrumb level."
+          }
+        }
+      },
+      "FileItem": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable file UUID."
+          },
+          "name": {
+            "type": "string",
+            "description": "Unique display filename within its directory and scope."
+          },
+          "originalName": {
+            "type": "string",
+            "description": "Sanitized name supplied by the uploader."
+          },
+          "extension": {
+            "type": "string",
+            "description": "Extension derived from the current filename."
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Stored object size in bytes."
+          },
+          "contentType": {
+            "type": "string",
+            "description": "Stored media type used for direct download."
+          },
+          "directoryUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Containing directory UUID, or null for scope root."
+          },
+          "ownerType": {
+            "type": "string",
+            "description": "Business owner kind."
+          },
+          "ownerUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Business owner UUID."
+          },
+          "status": {
+            "type": "string",
+            "description": "Current file persistence state."
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Product-owned file metadata."
+          }
+        }
+      },
+      "FileActivity": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "uuid",
+          "category",
+          "type",
+          "occurredAt",
+          "summary",
+          "detail",
+          "dedupeKey",
+          "referenceUuid",
+          "relatedFileUuid",
+          "actorPersonUuid",
+          "meta"
+        ],
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable activity UUID, generated when omitted."
+          },
+          "category": {
+            "type": "string",
+            "description": "Activity category, defaulting to the supplied type."
+          },
+          "type": {
+            "type": "string",
+            "description": "Activity type, defaulting to the supplied category."
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Activity occurrence time or server receipt time."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Concise activity caption."
+          },
+          "detail": {
+            "type": "string",
+            "description": "Detailed activity text."
+          },
+          "dedupeKey": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional producer deduplication key."
+          },
+          "referenceUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Optional related business resource UUID."
+          },
+          "relatedFileUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Optional second related file UUID."
+          },
+          "actorPersonUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Optional person responsible for the activity."
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Producer-owned activity metadata."
+          }
+        }
+      },
+      "FileShare": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable share UUID."
+          },
+          "fileUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Shared file UUID when this is a file share."
+          },
+          "directoryUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Shared directory UUID when this is a directory share."
+          },
+          "personUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Person receiving access."
+          },
+          "flags": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Stored file-share permission bit flags."
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "authToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-auth-token",
+        "description": "FeraAuth JWT followed by managed-product and owner/context access checks."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Files",
+      "description": "Authenticated file, directory, archive, metadata, ownership-view, and sharing operations."
+    }
+  ]
+}
+

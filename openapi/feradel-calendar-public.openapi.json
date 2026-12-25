@@ -1,0 +1,3165 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FeraCal API",
+    "version": "1.0.0",
+    "description": "Externally supported public and partner API operations. Authentication and permissions still apply."
+  },
+  "servers": [
+    {
+      "url": "https://cal.feradel.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/calendars": {
+      "post": {
+        "operationId": "calendar_post_calendars",
+        "summary": "POST controller.createOrUpdate",
+        "description": "Implements controller.createOrUpdate in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "calendars"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced FeraCal JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendars/share": {
+      "post": {
+        "operationId": "calendar_post_calendarsShare",
+        "summary": "POST controller.share",
+        "description": "Implements controller.share in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "calendars"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced FeraCal JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendars/unshare": {
+      "post": {
+        "operationId": "calendar_post_calendarsUnshare",
+        "summary": "POST controller.unshare",
+        "description": "Implements controller.unshare in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "calendars"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced FeraCal JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendars/access/u/{userUuid}/v/{visibility}": {
+      "get": {
+        "operationId": "calendar_get_calendarsAccessUUserUuidVVisibility}",
+        "summary": "GET controller.access",
+        "description": "Implements controller.access in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "calendars"
+        ],
+        "parameters": [
+          {
+            "name": "userUuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraAuth user UUID whose calendar access is being resolved.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "visibility",
+            "in": "path",
+            "required": true,
+            "description": "Visibility bit mask selecting owner, member, available, and global calendar views after authorization.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendars/resolve/{uuid}/u/{userUuid}": {
+      "get": {
+        "operationId": "calendar_get_calendarsResolveUuidUUserUuid}",
+        "summary": "GET controller.resolveAccess",
+        "description": "Implements controller.resolveAccess in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "calendars"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Stable resource UUID resolved inside the active owner partition.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "userUuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraAuth user UUID whose calendar access is being resolved.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendars/resolve/{uuid}": {
+      "get": {
+        "operationId": "calendar_get_calendarsResolveUuid}",
+        "summary": "GET controller.resolve",
+        "description": "Implements controller.resolve in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "calendars"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Stable resource UUID resolved inside the active owner partition.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendars/o/k/{key}/v/{visibility}": {
+      "get": {
+        "operationId": "calendar_get_calendarsOKKeyVVisibility}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "calendars"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "description": "Owner-scoped external person or resource lookup key.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "visibility",
+            "in": "path",
+            "required": true,
+            "description": "Visibility bit mask selecting owner, member, available, and global calendar views after authorization.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendars/v/{visibility}": {
+      "get": {
+        "operationId": "calendar_get_calendarsVVisibility}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "calendars"
+        ],
+        "parameters": [
+          {
+            "name": "visibility",
+            "in": "path",
+            "required": true,
+            "description": "Visibility bit mask selecting owner, member, available, and global calendar views after authorization.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendars/i/{uuid}": {
+      "get": {
+        "operationId": "calendar_get_calendarsIUuid}",
+        "summary": "GET controller.one",
+        "description": "Implements controller.one in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "calendars"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Stable resource UUID resolved inside the active owner partition.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "calendar_delete_calendarsIUuid}",
+        "summary": "DELETE controller.delete",
+        "description": "Implements controller.delete in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "calendars"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Stable resource UUID resolved inside the active owner partition.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/people": {
+      "post": {
+        "operationId": "calendar_post_people",
+        "summary": "POST controller.createOrUpdate",
+        "description": "Implements controller.createOrUpdate in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "people"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced FeraCal JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/people/o/k/{key}": {
+      "get": {
+        "operationId": "calendar_get_peopleOKKey}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "people"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "description": "Owner-scoped external person or resource lookup key.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/people/available/s/{startAt}/e/{endAt}": {
+      "get": {
+        "operationId": "calendar_get_peopleAvailableSStartAtEEndAt}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "people"
+        ],
+        "parameters": [
+          {
+            "name": "startAt",
+            "in": "path",
+            "required": true,
+            "description": "Inclusive ISO 8601 start boundary for the availability or event query.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endAt",
+            "in": "path",
+            "required": true,
+            "description": "Exclusive ISO 8601 end boundary for the availability or event query.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/people/i/{uuid}": {
+      "delete": {
+        "operationId": "calendar_delete_peopleIUuid}",
+        "summary": "DELETE controller.delete",
+        "description": "Implements controller.delete in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "people"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Stable resource UUID resolved inside the active owner partition.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/people/k/{key}": {
+      "delete": {
+        "operationId": "calendar_delete_peopleKKey}",
+        "summary": "DELETE controller.delete",
+        "description": "Implements controller.delete in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "people"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "description": "Owner-scoped external person or resource lookup key.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/resources": {
+      "post": {
+        "operationId": "calendar_post_resources",
+        "summary": "POST controller.createOrUpdate",
+        "description": "Implements controller.createOrUpdate in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "resources"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced FeraCal JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "calendar_get_resources",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "resources"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/resources/o/k/{key}": {
+      "get": {
+        "operationId": "calendar_get_resourcesOKKey}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "resources"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "description": "Owner-scoped external person or resource lookup key.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/resources/available/s/{startAt}/e/{endAt}": {
+      "get": {
+        "operationId": "calendar_get_resourcesAvailableSStartAtEEndAt}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "resources"
+        ],
+        "parameters": [
+          {
+            "name": "startAt",
+            "in": "path",
+            "required": true,
+            "description": "Inclusive ISO 8601 start boundary for the availability or event query.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endAt",
+            "in": "path",
+            "required": true,
+            "description": "Exclusive ISO 8601 end boundary for the availability or event query.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/resources/i/{uuid}": {
+      "delete": {
+        "operationId": "calendar_delete_resourcesIUuid}",
+        "summary": "DELETE controller.delete",
+        "description": "Implements controller.delete in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "resources"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Stable resource UUID resolved inside the active owner partition.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/resources/k/{key}": {
+      "delete": {
+        "operationId": "calendar_delete_resourcesKKey}",
+        "summary": "DELETE controller.delete",
+        "description": "Implements controller.delete in the API implementation. The authenticated boundary enforces managed-product and owner/member role rules, uses owner-scoped keys/UUIDs, applies visibility masks only after access resolution, and records mutations.",
+        "tags": [
+          "resources"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "description": "Owner-scoped external person or resource lookup key.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events": {
+      "post": {
+        "operationId": "calendar_post_events",
+        "summary": "POST controller.createOrUpdate",
+        "description": "Implements controller.createOrUpdate in the API implementation. The authenticated event boundary resolves the requested calendar and actor, enforces owner/editor/inviter rules, preserves recurrence, and joins attendee/resource invitation state without treating visibility as authorization by itself.",
+        "tags": [
+          "events"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced FeraCal JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/invite": {
+      "post": {
+        "operationId": "calendar_post_eventsInvite",
+        "summary": "POST controller.invite",
+        "description": "Implements controller.invite in the API implementation. The authenticated event boundary resolves the requested calendar and actor, enforces owner/editor/inviter rules, preserves recurrence, and joins attendee/resource invitation state without treating visibility as authorization by itself.",
+        "tags": [
+          "events"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced FeraCal JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalMutation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/o/k/{key}/v/{visibility}": {
+      "get": {
+        "operationId": "calendar_get_eventsOKKeyVVisibility}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated event boundary resolves the requested calendar and actor, enforces owner/editor/inviter rules, preserves recurrence, and joins attendee/resource invitation state without treating visibility as authorization by itself.",
+        "tags": [
+          "events"
+        ],
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "description": "Owner-scoped external person or resource lookup key.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "visibility",
+            "in": "path",
+            "required": true,
+            "description": "Visibility bit mask selecting owner, member, available, and global calendar views after authorization.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/i/{uuid}": {
+      "get": {
+        "operationId": "calendar_get_eventsIUuid}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated event boundary resolves the requested calendar and actor, enforces owner/editor/inviter rules, preserves recurrence, and joins attendee/resource invitation state without treating visibility as authorization by itself.",
+        "tags": [
+          "events"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Stable resource UUID resolved inside the active owner partition.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "calendar_delete_eventsIUuid}",
+        "summary": "DELETE controller.delete",
+        "description": "Implements controller.delete in the API implementation. The authenticated event boundary resolves the requested calendar and actor, enforces owner/editor/inviter rules, preserves recurrence, and joins attendee/resource invitation state without treating visibility as authorization by itself.",
+        "tags": [
+          "events"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Stable resource UUID resolved inside the active owner partition.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/history/c/{calendar}": {
+      "get": {
+        "operationId": "calendar_get_eventsHistoryCCalendar}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated event boundary resolves the requested calendar and actor, enforces owner/editor/inviter rules, preserves recurrence, and joins attendee/resource invitation state without treating visibility as authorization by itself.",
+        "tags": [
+          "events"
+        ],
+        "parameters": [
+          {
+            "name": "calendar",
+            "in": "path",
+            "required": true,
+            "description": "Stable calendar UUID used to constrain event history or range lookup.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/s/{startAt}/e/{endAt}/k/{key}/v/{visibility}": {
+      "get": {
+        "operationId": "calendar_get_eventsSStartAtEEndAtKKeyVVisibility}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated event boundary resolves the requested calendar and actor, enforces owner/editor/inviter rules, preserves recurrence, and joins attendee/resource invitation state without treating visibility as authorization by itself.",
+        "tags": [
+          "events"
+        ],
+        "parameters": [
+          {
+            "name": "startAt",
+            "in": "path",
+            "required": true,
+            "description": "Inclusive ISO 8601 start boundary for the availability or event query.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endAt",
+            "in": "path",
+            "required": true,
+            "description": "Exclusive ISO 8601 end boundary for the availability or event query.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "description": "Owner-scoped external person or resource lookup key.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "visibility",
+            "in": "path",
+            "required": true,
+            "description": "Visibility bit mask selecting owner, member, available, and global calendar views after authorization.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/s/{startAt}/e/{endAt}/c/{calendar}": {
+      "get": {
+        "operationId": "calendar_get_eventsSStartAtEEndAtCCalendar}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated event boundary resolves the requested calendar and actor, enforces owner/editor/inviter rules, preserves recurrence, and joins attendee/resource invitation state without treating visibility as authorization by itself.",
+        "tags": [
+          "events"
+        ],
+        "parameters": [
+          {
+            "name": "startAt",
+            "in": "path",
+            "required": true,
+            "description": "Inclusive ISO 8601 start boundary for the availability or event query.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endAt",
+            "in": "path",
+            "required": true,
+            "description": "Exclusive ISO 8601 end boundary for the availability or event query.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "calendar",
+            "in": "path",
+            "required": true,
+            "description": "Stable calendar UUID used to constrain event history or range lookup.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/i/{uuid}/k/{key}": {
+      "delete": {
+        "operationId": "calendar_delete_eventsIUuidKKey}",
+        "summary": "DELETE controller.delete",
+        "description": "Implements controller.delete in the API implementation. The authenticated event boundary resolves the requested calendar and actor, enforces owner/editor/inviter rules, preserves recurrence, and joins attendee/resource invitation state without treating visibility as authorization by itself.",
+        "tags": [
+          "events"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Stable resource UUID resolved inside the active owner partition.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "description": "Owner-scoped external person or resource lookup key.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented FeraCal handler completed and returned its calendar, event, person, resource, access, invitation, or lifecycle representation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/calendars/public": {
+      "get": {
+        "operationId": "calendar_get_calendarsPublic",
+        "summary": "List calendars with the public option",
+        "description": "Lists only the UUIDs of calendars with shared=true inside the resolved tenant partition. Requires VIEW.CALENDAR. Includes public person and global calendars without restricting results to the signed-in person, and does not expose events or membership data.",
+        "tags": [
+          "calendars"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "UUIDs of calendars with the saved public option enabled.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "items"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "uuid"
+                        ],
+                        "properties": {
+                          "uuid": {
+                            "type": "string",
+                            "format": "uuid"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "UUID, key, date range, fields, invite target, or command validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Managed-product, owner, role, share/inviter, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped calendar, event, person, resource, or invite target was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, invitation, lifecycle, or internal calendar processing failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CalMutation": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Resource UUID when updating."
+          },
+          "owner": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Owner namespace UUID."
+          },
+          "key": {
+            "type": "string",
+            "description": "Owner-scoped person/resource/calendar key."
+          },
+          "name": {
+            "type": "string",
+            "description": "Calendar/event/resource display name."
+          },
+          "calendar": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Calendar UUID for event/share operations."
+          },
+          "person": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Person UUID for sharing or invitation."
+          },
+          "resource": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Resource UUID for invitation."
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Event start instant."
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Event end instant."
+          },
+          "recurrence": {
+            "type": [
+              "string",
+              "object",
+              "null"
+            ],
+            "description": "Recurrence rule or metadata."
+          },
+          "role": {
+            "type": "string",
+            "description": "Calendar member or attendee role."
+          },
+          "status": {
+            "type": "string",
+            "description": "Invitation response/status."
+          },
+          "visibility": {
+            "type": "integer",
+            "description": "Visibility mask."
+          }
+        }
+      },
+      "CalResult": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the operation completed."
+          },
+          "item": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Calendar"
+              },
+              {
+                "$ref": "#/components/schemas/CalendarEvent"
+              },
+              {
+                "$ref": "#/components/schemas/CalActor"
+              }
+            ],
+            "description": "Affected resource."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Ordered resources."
+          },
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Affected UUID."
+          },
+          "visibility": {
+            "type": "integer",
+            "description": "Resolved access visibility mask."
+          }
+        }
+      },
+      "CalError": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false,
+            "description": "Indicates the operation failed."
+          },
+          "error": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Structured safe failure."
+          }
+        }
+      },
+      "Calendar": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable calendar UUID."
+          },
+          "ownerUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Calendar owner UUID."
+          },
+          "name": {
+            "type": "string",
+            "description": "Owner-scoped calendar name."
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable calendar description."
+          },
+          "color": {
+            "type": "string",
+            "description": "Client display color."
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "IANA time zone used for calendar presentation."
+          },
+          "visibility": {
+            "type": "integer",
+            "description": "Visibility bit mask controlling owner/member/available/global views."
+          }
+        }
+      },
+      "CalendarEvent": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable event UUID."
+          },
+          "calendarUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Owning calendar UUID."
+          },
+          "name": {
+            "type": "string",
+            "description": "Event title."
+          },
+          "description": {
+            "type": "string",
+            "description": "Event details."
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Inclusive event start instant."
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Exclusive event end instant."
+          },
+          "recurrence": {
+            "type": [
+              "string",
+              "object",
+              "null"
+            ],
+            "description": "Stored recurrence rule/metadata interpreted by calendar consumers."
+          },
+          "attendees": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Person invitations and responses."
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Resource reservations."
+          }
+        }
+      },
+      "CalActor": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable person or resource UUID."
+          },
+          "ownerUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Owner namespace UUID."
+          },
+          "key": {
+            "type": "string",
+            "description": "Owner-scoped external lookup key."
+          },
+          "displayName": {
+            "type": "string",
+            "description": "Calendar display name."
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Optional contact email."
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "authToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-auth-token",
+        "description": "FeraAuth JWT followed by managed-product and calendar role/owner access checks."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "calendars",
+      "description": "Create, share, resolve, list, and remove tenant calendars with membership and visibility semantics."
+    },
+    {
+      "name": "people",
+      "description": "Maintain owner-scoped calendar people and query their time-window availability."
+    },
+    {
+      "name": "resources",
+      "description": "Maintain owner-scoped reservable resources and query their time-window availability."
+    },
+    {
+      "name": "events",
+      "description": "Create, invite, query, inspect history, and remove events with recurrence and actor-role semantics."
+    }
+  ]
+}
+

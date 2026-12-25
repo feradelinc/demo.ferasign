@@ -1,0 +1,230 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FeraLink API",
+    "version": "1.0.0",
+    "description": "Externally supported public and partner API operations. Authentication and permissions still apply."
+  },
+  "servers": [
+    {
+      "url": "https://link.feradel.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/link": {
+      "post": {
+        "operationId": "link_create",
+        "summary": "Create a short-lived redirect",
+        "description": "FeraLink exchanges the supplied service API key for a FeraAuth session, requires ADD.LINK, validates code conflicts, assigns a random code when omitted, defaults expiry to fourteen days, and persists the target URL.",
+        "tags": [
+          "Links"
+        ],
+        "parameters": [],
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Requested redirect target and optional code/expiry.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The redirect was created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Link"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The x-api-key header is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "FeraAuth rejected service authentication.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The service identity lacks ADD.LINK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The requested code belongs to another unexpired link.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Authentication, persistence, or code generation failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{code}": {
+      "get": {
+        "operationId": "link_redirect",
+        "summary": "Follow an active short link",
+        "description": "It looks up the exact code and issues an Express 302 redirect to the stored URL only while expiresDate is in the future; missing and expired codes return the same safe 404 response.",
+        "tags": [
+          "Links"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "description": "Exact short-link code returned by the creation operation.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "302": {
+            "description": "The active code redirects to its stored target.",
+            "headers": {
+              "Location": {
+                "description": "Absolute stored redirect destination.",
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The code is unknown or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "LinkCreateRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Optional caller-selected code; an active conflict returns 409, while an expired record is replaced."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Absolute redirect destination stored for the code."
+          },
+          "expiresDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Optional expiry; defaults to fourteen days from creation."
+          }
+        }
+      },
+      "Link": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "url",
+          "expiresDate"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Unique public redirect code."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Stored redirect destination."
+          },
+          "expiresDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last time at which public redirect remains valid."
+          }
+        }
+      },
+      "LinkError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "msg"
+        ],
+        "properties": {
+          "msg": {
+            "type": "string",
+            "description": "Safe FeraLink failure condition."
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key",
+        "description": "Service API key exchanged with FeraAuth and authorized for ADD.LINK."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Links",
+      "description": "Short-link creation and public redirect operations."
+    }
+  ]
+}
+

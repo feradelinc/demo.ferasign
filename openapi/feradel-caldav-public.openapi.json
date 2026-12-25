@@ -1,0 +1,1545 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FeraCal CalDAV adapter",
+    "version": "0.1.0",
+    "description": "Externally supported public and partner API operations. Authentication and permissions still apply."
+  },
+  "servers": [
+    {
+      "url": "https://caldav.feradel.com"
+    }
+  ],
+  "paths": {
+    "/caldav/{path}": {
+      "options": {
+        "operationId": "caldav_options_2",
+        "summary": "Discover /caldav/{path} DAV capabilities",
+        "description": "DAV capability responder implemented at the API implementation (controller.options). It advertises compliance classes and supported methods without requiring Basic credentials or exposing tenant calendar data.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "description": "Optional descendant resource path consumed by collection discovery or report routing.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "DAV methods and compliance classes are advertised without a response body.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/caldav/principals/{instance}/{person}": {
+      "head": {
+        "operationId": "caldav_head_3",
+        "summary": "HEAD /principals/:instance/:person",
+        "description": "Authenticated collection probe implemented at the API implementation (controller.headCollection). Basic credentials are verified through FeraAuth with instance/calendar context before FeraCal read capability is confirmed.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "instance",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal instance UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "person",
+            "in": "path",
+            "required": true,
+            "description": "Principal person UUID represented by this discovery URL.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The authenticated principal has read access to the collection.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Basic credentials are missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The verified principal lacks calendar read access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Credential or calendar dependency failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/caldav/principals/{instance}/{person}/": {
+      "head": {
+        "operationId": "caldav_head_4",
+        "summary": "HEAD /principals/:instance/:person/",
+        "description": "Authenticated collection probe implemented at the API implementation (controller.headCollection). Basic credentials are verified through FeraAuth with instance/calendar context before FeraCal read capability is confirmed.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "instance",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal instance UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "person",
+            "in": "path",
+            "required": true,
+            "description": "Principal person UUID represented by this discovery URL.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The authenticated principal has read access to the collection.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Basic credentials are missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The verified principal lacks calendar read access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Credential or calendar dependency failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/caldav/instance/{instance}": {
+      "options": {
+        "operationId": "caldav_options_7",
+        "summary": "OPTIONS /instance/:instance",
+        "description": "DAV capability responder implemented at the API implementation (controller.options). It advertises compliance classes and supported methods without requiring Basic credentials or exposing tenant calendar data.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "instance",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal instance UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "DAV methods and compliance classes are advertised without a response body.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "head": {
+        "operationId": "caldav_head_9",
+        "summary": "HEAD /instance/:instance",
+        "description": "Authenticated collection probe implemented at the API implementation (controller.headCollection). Basic credentials are verified through FeraAuth with instance/calendar context before FeraCal read capability is confirmed.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "instance",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal instance UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The authenticated principal has read access to the collection.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Basic credentials are missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The verified principal lacks calendar read access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Credential or calendar dependency failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/caldav/instance/{instance}/": {
+      "options": {
+        "operationId": "caldav_options_8",
+        "summary": "OPTIONS /instance/:instance/",
+        "description": "DAV capability responder implemented at the API implementation (controller.options). It advertises compliance classes and supported methods without requiring Basic credentials or exposing tenant calendar data.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "instance",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal instance UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "DAV methods and compliance classes are advertised without a response body.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "head": {
+        "operationId": "caldav_head_10",
+        "summary": "HEAD /instance/:instance/",
+        "description": "Authenticated collection probe implemented at the API implementation (controller.headCollection). Basic credentials are verified through FeraAuth with instance/calendar context before FeraCal read capability is confirmed.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "instance",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal instance UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The authenticated principal has read access to the collection.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Basic credentials are missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The verified principal lacks calendar read access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Credential or calendar dependency failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/caldav/instance/{instance}/{path}": {
+      "options": {
+        "operationId": "caldav_options_13",
+        "summary": "OPTIONS /instance/:instance/*?",
+        "description": "DAV capability responder implemented at the API implementation (controller.options). It advertises compliance classes and supported methods without requiring Basic credentials or exposing tenant calendar data.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "instance",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal instance UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "description": "Optional descendant resource path consumed by collection discovery or report routing.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "DAV methods and compliance classes are advertised without a response body.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "head": {
+        "operationId": "caldav_head_14",
+        "summary": "HEAD /instance/:instance/*?",
+        "description": "Authenticated collection probe implemented at the API implementation (controller.headCollection). Basic credentials are verified through FeraAuth with instance/calendar context before FeraCal read capability is confirmed.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "instance",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal instance UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "description": "Optional descendant resource path consumed by collection discovery or report routing.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The authenticated principal has read access to the collection.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Basic credentials are missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The verified principal lacks calendar read access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Credential or calendar dependency failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/caldav/calendars/{calendarUuid}": {
+      "options": {
+        "operationId": "caldav_options_16",
+        "summary": "OPTIONS /calendars/:calendarUuid",
+        "description": "DAV capability responder implemented at the API implementation (controller.options). It advertises compliance classes and supported methods without requiring Basic credentials or exposing tenant calendar data.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "calendarUuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal calendarUuid UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "DAV methods and compliance classes are advertised without a response body.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "head": {
+        "operationId": "caldav_head_18",
+        "summary": "HEAD /calendars/:calendarUuid",
+        "description": "Authenticated collection probe implemented at the API implementation (controller.headCollection). Basic credentials are verified through FeraAuth with instance/calendar context before FeraCal read capability is confirmed.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "calendarUuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal calendarUuid UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The authenticated principal has read access to the collection.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Basic credentials are missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The verified principal lacks calendar read access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Credential or calendar dependency failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/caldav/calendars/{calendarUuid}/": {
+      "options": {
+        "operationId": "caldav_options_17",
+        "summary": "OPTIONS /calendars/:calendarUuid/",
+        "description": "DAV capability responder implemented at the API implementation (controller.options). It advertises compliance classes and supported methods without requiring Basic credentials or exposing tenant calendar data.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "calendarUuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal calendarUuid UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "DAV methods and compliance classes are advertised without a response body.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "head": {
+        "operationId": "caldav_head_19",
+        "summary": "HEAD /calendars/:calendarUuid/",
+        "description": "Authenticated collection probe implemented at the API implementation (controller.headCollection). Basic credentials are verified through FeraAuth with instance/calendar context before FeraCal read capability is confirmed.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "calendarUuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal calendarUuid UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The authenticated principal has read access to the collection.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Basic credentials are missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The verified principal lacks calendar read access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Credential or calendar dependency failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/caldav/calendars/{calendarUuid}/{path}": {
+      "options": {
+        "operationId": "caldav_options_24",
+        "summary": "OPTIONS /calendars/:calendarUuid/*?",
+        "description": "DAV capability responder implemented at the API implementation (controller.options). It advertises compliance classes and supported methods without requiring Basic credentials or exposing tenant calendar data.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "calendarUuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal calendarUuid UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "description": "Optional descendant resource path consumed by collection discovery or report routing.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "DAV methods and compliance classes are advertised without a response body.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      },
+      "head": {
+        "operationId": "caldav_head_25",
+        "summary": "HEAD /calendars/:calendarUuid/*?",
+        "description": "Authenticated collection probe implemented at the API implementation (controller.headCollection). Basic credentials are verified through FeraAuth with instance/calendar context before FeraCal read capability is confirmed.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [
+          {
+            "name": "calendarUuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal calendarUuid UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "description": "Optional descendant resource path consumed by collection discovery or report routing.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The authenticated principal has read access to the collection.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Basic credentials are missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The verified principal lacks calendar read access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Credential or calendar dependency failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "caldav_get_28",
+        "summary": "GET /calendars/:calendarUuid/:eventFile",
+        "description": "Authenticated event retrieval implemented at the API implementation (controller.getEvent). A UUID .ics resource is resolved through the authorized calendar and returned as text/calendar with its deterministic ETag.",
+        "tags": [
+          "Events"
+        ],
+        "parameters": [
+          {
+            "name": "calendarUuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal calendarUuid UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "description": "Event resource filename. The basename must be a UUID and the extension must be .ics.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One event is returned as an RFC 5545 iCalendar document.",
+            "headers": {
+              "ETag": {
+                "description": "Deterministic event entity tag used for conditional mutation.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "text/calendar": {
+                "schema": {
+                  "type": "string",
+                  "description": "VCALENDAR document containing one VEVENT."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The resource filename is not a UUID .ics file.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Basic credentials are missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The verified principal lacks calendar read access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested event does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The calendar read dependency failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "caldav_put_29",
+        "summary": "PUT /calendars/:calendarUuid/:eventFile",
+        "description": "Authenticated conditional event write implemented at the API implementation (controller.putEvent). The adapter validates one VEVENT, requires its UID to match the UUID .ics filename, checks write capability and If-Match, then creates or updates the FeraCal event.",
+        "tags": [
+          "Events"
+        ],
+        "parameters": [
+          {
+            "name": "calendarUuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal calendarUuid UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "description": "Event resource filename. The basename must be a UUID and the extension must be .ics.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": false,
+            "description": "Current event ETag used for optimistic conditional mutation. Omission performs an unconditional write or delete.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "RFC 5545 iCalendar containing one VEVENT whose UID matches the event resource filename.",
+          "content": {
+            "text/calendar": {
+              "schema": {
+                "type": "string",
+                "description": "VCALENDAR document containing exactly one VEVENT."
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "A new VEVENT was created.",
+            "headers": {
+              "ETag": {
+                "description": "Entity tag of the created event.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "An existing VEVENT was updated without a response body.",
+            "headers": {
+              "ETag": {
+                "description": "Entity tag after the update.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The filename, iCalendar document, VEVENT, or backend validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Basic credentials are missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The verified principal lacks calendar write access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The VEVENT UID differs from the .ics resource UUID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match does not equal the current event ETag.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The calendar write dependency failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "caldav_delete_30",
+        "summary": "DELETE /calendars/:calendarUuid/:eventFile",
+        "description": "Authenticated conditional event deletion implemented at the API implementation (controller.deleteEvent). The adapter validates the UUID .ics resource, checks write capability and If-Match against the current ETag, and removes the corresponding FeraCal event.",
+        "tags": [
+          "Events"
+        ],
+        "parameters": [
+          {
+            "name": "calendarUuid",
+            "in": "path",
+            "required": true,
+            "description": "FeraCal calendarUuid UUID used for CalDAV discovery and authorization.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "description": "Event resource filename. The basename must be a UUID and the extension must be .ics.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": false,
+            "description": "Current event ETag used for optimistic conditional mutation. Omission performs an unconditional write or delete.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The VEVENT was deleted without a response body."
+          },
+          "400": {
+            "description": "The resource filename is not a UUID .ics file.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Basic credentials are missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The verified principal lacks calendar write access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested event does not exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "If-Match does not equal the current event ETag.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The calendar delete dependency failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/caldav/": {
+      "head": {
+        "operationId": "caldav_discovery_head",
+        "summary": "HEAD the CalDAV service root",
+        "description": "Discovers calendars or confirms read access at the CalDAV service root. The Basic username supplies the FeraCal workspace UUID, a pipe, and the account email. The normal account password authenticates the workspace member.",
+        "tags": [
+          "DAV"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The authenticated principal has read access to the collection.",
+            "headers": {
+              "DAV": {
+                "description": "DAV compliance classes advertised by the adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "MS-Author-Via": {
+                "description": "DAV authoring capability marker.",
+                "schema": {
+                  "type": "string",
+                  "const": "DAV"
+                }
+              },
+              "Allow": {
+                "description": "Methods understood by the CalDAV adapter.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Basic credentials are missing or rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The verified principal lacks calendar read access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Credential or calendar dependency failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalDavError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CalDavError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false,
+            "description": "Indicates that the DAV request failed."
+          },
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "message"
+            ],
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Safe protocol, authorization, resource, or dependency failure message."
+              },
+              "details": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Development-only diagnostic details when present. Production responses omit dependency internals."
+              }
+            },
+            "description": "Structured safe CalDAV failure returned to the protocol client."
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "basicAuth": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "CalDAV username and password verified through FeraAuth with instance or calendar context; verification also resolves principal read/write capabilities."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "DAV",
+      "description": "DAV method discovery and authenticated collection probes."
+    },
+    {
+      "name": "Events",
+      "description": "iCalendar event resources and conditional mutations."
+    }
+  ]
+}
+

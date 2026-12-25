@@ -1,0 +1,1764 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FeraEmail API",
+    "version": "1.0.0",
+    "description": "Externally supported public and partner API operations. Authentication and permissions still apply."
+  },
+  "servers": [
+    {
+      "url": "https://email.feradel.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/configurations": {
+      "post": {
+        "operationId": "email_post_configurations",
+        "summary": "POST controller.createOrUpdate",
+        "description": "Implements controller.createOrUpdate in the API implementation. The authenticated owner boundary enforces view/edit permission and never returns SMTP passwords; templates and profiles are isolated by instance owner.",
+        "tags": [
+          "configurations"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced Email JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailConfiguration"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Email handler completed and returned its profile, template, send, lifecycle, or shared-owner result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, sender/recipient, template registration, fields JSON, or payload rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Send/view/edit, managed-product, owner, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped configuration, template, or import source was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, template build, SMTP transport, lifecycle, or provisioning failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "email_get_configurations",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated owner boundary enforces view/edit permission and never returns SMTP passwords; templates and profiles are isolated by instance owner.",
+        "tags": [
+          "configurations"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented Email handler completed and returned its profile, template, send, lifecycle, or shared-owner result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, sender/recipient, template registration, fields JSON, or payload rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Send/view/edit, managed-product, owner, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped configuration, template, or import source was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, template build, SMTP transport, lifecycle, or provisioning failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/configurations/n/{name}": {
+      "get": {
+        "operationId": "email_get_configurationsNName}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated owner boundary enforces view/edit permission and never returns SMTP passwords; templates and profiles are isolated by instance owner.",
+        "tags": [
+          "configurations"
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "description": "Exact template or configuration name.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Email handler completed and returned its profile, template, send, lifecycle, or shared-owner result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, sender/recipient, template registration, fields JSON, or payload rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Send/view/edit, managed-product, owner, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped configuration, template, or import source was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, template build, SMTP transport, lifecycle, or provisioning failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/configurations/{uuid}": {
+      "delete": {
+        "operationId": "email_delete_configurationsUuid}",
+        "summary": "DELETE controller.destroy",
+        "description": "Implements controller.destroy in the API implementation. The authenticated owner boundary enforces view/edit permission and never returns SMTP passwords; templates and profiles are isolated by instance owner.",
+        "tags": [
+          "configurations"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Stable owner-scoped configuration or template UUID selected by this route.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Email handler completed and returned its profile, template, send, lifecycle, or shared-owner result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, sender/recipient, template registration, fields JSON, or payload rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Send/view/edit, managed-product, owner, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped configuration, template, or import source was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, template build, SMTP transport, lifecycle, or provisioning failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates": {
+      "post": {
+        "operationId": "email_post_templates",
+        "summary": "POST controller.createOrUpdate",
+        "description": "Implements controller.createOrUpdate in the API implementation. The authenticated owner boundary enforces view/edit permission and never returns SMTP passwords; templates and profiles are isolated by instance owner.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced Email JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailTemplate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Email handler completed and returned its profile, template, send, lifecycle, or shared-owner result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, sender/recipient, template registration, fields JSON, or payload rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Send/view/edit, managed-product, owner, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped configuration, template, or import source was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, template build, SMTP transport, lifecycle, or provisioning failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "email_get_templates",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated owner boundary enforces view/edit permission and never returns SMTP passwords; templates and profiles are isolated by instance owner.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented Email handler completed and returned its profile, template, send, lifecycle, or shared-owner result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, sender/recipient, template registration, fields JSON, or payload rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Send/view/edit, managed-product, owner, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped configuration, template, or import source was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, template build, SMTP transport, lifecycle, or provisioning failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/r/i/{uuid}": {
+      "post": {
+        "operationId": "email_post_templatesRIUuid}",
+        "summary": "POST controller.register",
+        "description": "Implements controller.register in the API implementation. The authenticated owner boundary enforces view/edit permission and never returns SMTP passwords; templates and profiles are isolated by instance owner.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Stable owner-scoped configuration or template UUID selected by this route.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced Email JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailTemplate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Email handler completed and returned its profile, template, send, lifecycle, or shared-owner result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, sender/recipient, template registration, fields JSON, or payload rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Send/view/edit, managed-product, owner, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped configuration, template, or import source was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, template build, SMTP transport, lifecycle, or provisioning failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/n/{named}/o/{owner}/f/{fields}": {
+      "get": {
+        "operationId": "email_get_templatesNNamedOOwnerFFields}",
+        "summary": "GET controller.search",
+        "description": "Implements controller.search in the API implementation. The authenticated owner boundary enforces view/edit permission and never returns SMTP passwords; templates and profiles are isolated by instance owner.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "named",
+            "in": "path",
+            "required": true,
+            "description": "Exact template or configuration name.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "owner",
+            "in": "path",
+            "required": true,
+            "description": "Owner namespace value retained by the legacy search path.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "path",
+            "required": true,
+            "description": "JSON field-selection array or ALL for template search.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Email handler completed and returned its profile, template, send, lifecycle, or shared-owner result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, sender/recipient, template registration, fields JSON, or payload rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Send/view/edit, managed-product, owner, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped configuration, template, or import source was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, template build, SMTP transport, lifecycle, or provisioning failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/g": {
+      "get": {
+        "operationId": "email_get_templatesG",
+        "summary": "GET controller.global",
+        "description": "Implements controller.global in the API implementation. The authenticated owner boundary enforces view/edit permission and never returns SMTP passwords; templates and profiles are isolated by instance owner.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented Email handler completed and returned its profile, template, send, lifecycle, or shared-owner result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, sender/recipient, template registration, fields JSON, or payload rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Send/view/edit, managed-product, owner, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped configuration, template, or import source was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, template build, SMTP transport, lifecycle, or provisioning failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/templates/{uuid}": {
+      "get": {
+        "operationId": "email_get_templatesUuid}",
+        "summary": "GET controller.get",
+        "description": "Implements controller.get in the API implementation. The authenticated owner boundary enforces view/edit permission and never returns SMTP passwords; templates and profiles are isolated by instance owner.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Stable owner-scoped configuration or template UUID selected by this route.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Email handler completed and returned its profile, template, send, lifecycle, or shared-owner result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, sender/recipient, template registration, fields JSON, or payload rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Send/view/edit, managed-product, owner, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped configuration, template, or import source was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, template build, SMTP transport, lifecycle, or provisioning failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "email_delete_templatesUuid}",
+        "summary": "DELETE controller.destroy",
+        "description": "Implements controller.destroy in the API implementation. The authenticated owner boundary enforces view/edit permission and never returns SMTP passwords; templates and profiles are isolated by instance owner.",
+        "tags": [
+          "templates"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Stable owner-scoped configuration or template UUID selected by this route.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Email handler completed and returned its profile, template, send, lifecycle, or shared-owner result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, sender/recipient, template registration, fields JSON, or payload rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Send/view/edit, managed-product, owner, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped configuration, template, or import source was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, template build, SMTP transport, lifecycle, or provisioning failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/send": {
+      "post": {
+        "operationId": "email_post_send",
+        "summary": "POST controller.send",
+        "description": "Requires CAN.SEND for the request instance and selected configuration owner, preserving the caller identity. An optional operationId binds one durable SMTP dispatch to its actor, owner and exact request. Exact accepted retries return the retained acceptance receipt; concurrent, changed or ambiguous requests return 409 without another send. SMTP acceptance does not prove inbox delivery.",
+        "tags": [
+          "send"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced Email JSON command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Email handler completed and returned its profile, template, send, lifecycle, or shared-owner result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation, sender/recipient, template registration, fields JSON, or payload rules rejected the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Send/view/edit, managed-product, owner, or lifecycle sender permission is missing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped configuration, template, or import source was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Operation already dispatching or bound to different actor, owner or content; do not resend under a new operation ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, template build, SMTP transport, lifecycle, or provisioning failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "SMTP or dependent delivery infrastructure did not accept the message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/send/operations/{operationId}": {
+      "get": {
+        "operationId": "email_get_send_operation_receipt",
+        "summary": "Read retained SMTP acceptance",
+        "description": "Read one retained dispatch record without sending email. The authenticated actor must match the original dispatcher and retain CAN.SEND for the requested instance and resource owner. A dispatching record is uncertain and returns no acceptance receipt. An accepted record proves SMTP relay acceptance only; foreign or absent operation IDs return 404.",
+        "tags": [
+          "send"
+        ],
+        "parameters": [
+          {
+            "name": "operationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retained actor-owned state and optional positive SMTP receipt; this read never sends a message.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailOperationReceipt"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token or lifecycle HMAC is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped configuration, template, or import source was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, template build, SMTP transport, lifecycle, or provisioning failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/send/preflight": {
+      "get": {
+        "operationId": "email_send_preflight",
+        "summary": "Check send configuration",
+        "description": "Checks CAN.SEND and owner scope, then verifies that a named send configuration exists. When a template name is supplied, also reports template availability. It sends no message and returns no delivery credentials.",
+        "tags": [
+          "send"
+        ],
+        "security": [
+          {
+            "authToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "owner",
+            "in": "query",
+            "required": false,
+            "description": "Owner UUID, which defaults to the authenticated instance.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "configuration",
+            "in": "query",
+            "required": false,
+            "description": "Send configuration name. When omitted the service uses name.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "description": "Optional template name, also used as the configuration name when configuration is omitted.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The owner was authorized and the configuration exists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "success": {
+                      "const": true
+                    },
+                    "configurationReady": {
+                      "const": true
+                    },
+                    "templateAvailable": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "configurationReady",
+                    "templateAvailable"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The authentication token or the required service proof was rejected.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "success": {
+                      "const": false
+                    },
+                    "error": {
+                      "type": [
+                        "object",
+                        "string"
+                      ],
+                      "description": "Safe error information when the service provides a response."
+                    }
+                  },
+                  "required": [
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The authenticated caller lacks permission for the selected allocation or owner.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "success": {
+                      "const": false
+                    },
+                    "error": {
+                      "type": [
+                        "object",
+                        "string"
+                      ],
+                      "description": "Safe error information when the service provides a response."
+                    }
+                  },
+                  "required": [
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No record matched the request in the authorized scope.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "success": {
+                      "const": false
+                    },
+                    "error": {
+                      "type": [
+                        "object",
+                        "string"
+                      ],
+                      "description": "Safe error information when the service provides a response."
+                    }
+                  },
+                  "required": [
+                    "success"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The operation could not finish because of a service error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "success": {
+                      "const": false
+                    },
+                    "error": {
+                      "type": [
+                        "object",
+                        "string"
+                      ],
+                      "description": "Safe error information when the service provides a response."
+                    }
+                  },
+                  "required": [
+                    "success"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EmailConfiguration": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable owner-scoped SMTP profile UUID."
+          },
+          "owner": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Owner UUID; defaults to authenticated instance."
+          },
+          "name": {
+            "type": "string",
+            "description": "Owner-scoped profile name."
+          },
+          "host": {
+            "type": "string",
+            "description": "SMTP hostname."
+          },
+          "port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "SMTP port; 465/2465 use secure transport and 25/587/2587 require TLS."
+          },
+          "secure": {
+            "type": "boolean",
+            "description": "Stored secure transport preference."
+          },
+          "user": {
+            "type": "string",
+            "description": "SMTP account username."
+          },
+          "password": {
+            "type": "string",
+            "writeOnly": true,
+            "description": "SMTP password accepted on write and never returned."
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Whether profile mutation completed."
+          }
+        }
+      },
+      "EmailResult": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the operation completed."
+          },
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Affected configuration/template UUID."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmailTemplate"
+            },
+            "description": "Ordered templates."
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Imported template representation."
+          }
+        }
+      },
+      "EmailError": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false,
+            "description": "Indicates that email work failed."
+          },
+          "message": {
+            "type": "string",
+            "description": "Safe failure text."
+          },
+          "error": {
+            "type": [
+              "string",
+              "object"
+            ],
+            "description": "Safe structured failure details."
+          }
+        }
+      },
+      "EmailTemplate": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable template UUID."
+          },
+          "category": {
+            "type": "string",
+            "description": "Template grouping category."
+          },
+          "name": {
+            "type": "string",
+            "description": "Owner-scoped template name."
+          },
+          "from": {
+            "type": "string",
+            "format": "email",
+            "description": "Template sender address."
+          },
+          "replyTo": {
+            "type": "string",
+            "format": "email",
+            "description": "Template reply-to address."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject template."
+          },
+          "html": {
+            "type": "string",
+            "description": "HTML template body."
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Product-owned template metadata."
+          }
+        }
+      },
+      "SendRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "configuration"
+        ],
+        "properties": {
+          "configuration": {
+            "type": "string",
+            "description": "SMTP profile name; falls back to name for legacy template sends."
+          },
+          "name": {
+            "type": "string",
+            "description": "Template name; omit for raw email mode."
+          },
+          "owner": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Owner UUID; defaults to authenticated instance."
+          },
+          "xml": {
+            "type": "string",
+            "description": "XML data used to build the selected template."
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Template-mode recipient or raw-mode alias for to."
+          },
+          "to": {
+            "type": "string",
+            "description": "Raw-mode recipient address/list."
+          },
+          "cc": {
+            "type": "string",
+            "description": "Optional carbon-copy address/list."
+          },
+          "bcc": {
+            "type": "string",
+            "description": "Optional blind-carbon-copy address/list."
+          },
+          "from": {
+            "type": "string",
+            "format": "email",
+            "description": "Raw-mode sender; falls back to latest owner template sender."
+          },
+          "display": {
+            "type": "string",
+            "description": "Raw-mode sender display name."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Raw-mode subject."
+          },
+          "body": {
+            "type": "string",
+            "description": "Raw-mode HTML body."
+          },
+          "unsubscribeUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional campaign opt-out URL appended once to rendered HTML."
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Attachment"
+            },
+            "description": "Nodemailer attachments passed to transport; use trusted content sources only."
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional durable dispatch identity. Reuse the exact body for retries. Changed actor, owner or payload returns 409; an uncertain dispatch is never automatically resent."
+          },
+          "completionDelivery": {
+            "$ref": "#/components/schemas/CompletionDeliveryBinding"
+          },
+          "includeFeraSignAccountInvitation": {
+            "type": "boolean",
+            "description": "Add the fixed optional first-party FeraSign account footer to a signing invitation, completion template, or raw fallback."
+          },
+          "feraSignAccountInvitationMode": {
+            "type": "string",
+            "enum": [
+              "existing"
+            ],
+            "description": "Render only the first-party sign-in link when the Sign service recognizes the recipient's account."
+          },
+          "feraSignAcquisitionId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional opaque invitation attribution code. Email adds the code only to the fixed first-party registration URL."
+          }
+        }
+      },
+      "SendResult": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether build and SMTP send completed."
+          },
+          "info": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Provider delivery acceptance metadata."
+          },
+          "rendered": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Final sender, recipients, subject, body, and safe attachment names/cids."
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "duplicate": {
+            "type": "boolean"
+          }
+        }
+      },
+      "EmailOperationReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "operationId",
+          "state",
+          "payloadSha256",
+          "clientBinding"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "dispatching",
+              "accepted"
+            ]
+          },
+          "payloadSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "clientBinding": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CompletionDeliveryBinding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "info": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "messageId",
+              "accepted",
+              "rejected",
+              "response"
+            ],
+            "properties": {
+              "messageId": {
+                "type": "string"
+              },
+              "response": {
+                "type": "string"
+              },
+              "accepted": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rejected": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Attachment": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "filename": {
+            "type": "string",
+            "description": "Attachment filename presented to recipient."
+          },
+          "name": {
+            "type": "string",
+            "description": "Legacy filename alias."
+          },
+          "content": {
+            "type": "string",
+            "description": "Inline attachment content, commonly base64 with an encoding option."
+          },
+          "path": {
+            "type": "string",
+            "description": "Authorized service-local or provider URL source accepted by Nodemailer."
+          },
+          "contentType": {
+            "type": "string",
+            "description": "Attachment media type."
+          },
+          "encoding": {
+            "type": "string",
+            "description": "Encoding of inline string content."
+          },
+          "cid": {
+            "type": "string",
+            "description": "Content-ID for inline HTML references."
+          }
+        }
+      },
+      "CompletionDeliveryBinding": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "operationId",
+          "envelopeUuid",
+          "recipientUuid",
+          "payloadSha256"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "envelopeUuid": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "recipientUuid": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "payloadSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "authToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-auth-token",
+        "description": "FeraAuth JWT with managed-product and operation-specific Email permission checks."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "configurations",
+      "description": "Owner-scoped FeraEmail configurations administration and lookup operations."
+    },
+    {
+      "name": "templates",
+      "description": "Owner-scoped FeraEmail templates administration and lookup operations."
+    },
+    {
+      "name": "send",
+      "description": "Authenticated raw and template-based SMTP submission with safe rendered projections and provider acceptance metadata."
+    }
+  ]
+}
+

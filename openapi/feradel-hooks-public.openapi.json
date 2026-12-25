@@ -1,0 +1,1247 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FeraHooks API",
+    "version": "1.0.0",
+    "description": "Externally supported public and partner API operations. Authentication and permissions still apply."
+  },
+  "servers": [
+    {
+      "url": "https://hooks.feradel.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/destinations": {
+      "get": {
+        "operationId": "hooks_get_destinations",
+        "summary": "List owner-scoped webhook destinations",
+        "description": "Implements controller.list in the API implementation. The authenticated tenant boundary enforces HOOK.EDIT and owner scoping; destination secrets are accepted write-only and scrubbed from every response. Includes the current signed FeraSign event allowlist.",
+        "tags": [
+          "destinations"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented Hooks handler completed and returned its safe destination, delivery, feature, or processor result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DestinationList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Route identifiers, destination URL, event fields, or validation headers are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session/API key is invalid or the selected destination is disabled or outside the owner boundary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks HOOK.EDIT or HOOK.UTILITY in the target instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, authentication dependency, or delivery processing failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "hooks_post_destinations",
+        "summary": "Create or update a webhook destination",
+        "description": "Implements controller.createOrUpdate in the API implementation. The authenticated tenant boundary enforces HOOK.EDIT and owner scoping; destination secrets are accepted write-only and scrubbed from every response.",
+        "tags": [
+          "destinations"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced Hooks command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DestinationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Hooks handler completed and returned its safe destination, delivery, feature, or processor result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Destination"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Route identifiers, destination URL, event fields, or validation headers are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session/API key is invalid or the selected destination is disabled or outside the owner boundary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks HOOK.EDIT or HOOK.UTILITY in the target instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, authentication dependency, or delivery processing failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/destinations/i/{uuid}": {
+      "get": {
+        "operationId": "hooks_get_destinationsIUuid}",
+        "summary": "Get an owner-scoped webhook destination",
+        "description": "Implements controller.get in the API implementation. The authenticated tenant boundary enforces HOOK.EDIT and owner scoping; destination secrets are accepted write-only and scrubbed from every response.",
+        "tags": [
+          "destinations"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Owner-scoped UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Hooks handler completed and returned its safe destination, delivery, feature, or processor result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HookResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Route identifiers, destination URL, event fields, or validation headers are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session/API key is invalid or the selected destination is disabled or outside the owner boundary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks HOOK.EDIT or HOOK.UTILITY in the target instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped destination or delivery was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, authentication dependency, or delivery processing failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "hooks_delete_destinationsIUuid}",
+        "summary": "Delete an owner-scoped webhook destination",
+        "description": "Implements controller.delete in the API implementation. The authenticated tenant boundary enforces HOOK.EDIT and owner scoping; destination secrets are accepted write-only and scrubbed from every response.",
+        "tags": [
+          "destinations"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Owner-scoped UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Hooks handler completed and returned its safe destination, delivery, feature, or processor result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HookResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Route identifiers, destination URL, event fields, or validation headers are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session/API key is invalid or the selected destination is disabled or outside the owner boundary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks HOOK.EDIT or HOOK.UTILITY in the target instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped destination or delivery was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, authentication dependency, or delivery processing failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/hooks": {
+      "post": {
+        "operationId": "hooks_post_hooks",
+        "summary": "Queue a durable outbound webhook delivery",
+        "description": "Implements controller.createOrUpdate in the API implementation. The authenticated tenant boundary enforces HOOK.EDIT and owner scoping; destination secrets are accepted write-only and scrubbed from every response.",
+        "tags": [
+          "hooks"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced Hooks command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HookRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Hooks handler completed and returned its safe destination, delivery, feature, or processor result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HookResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Route identifiers, destination URL, event fields, or validation headers are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session/API key is invalid or the selected destination is disabled or outside the owner boundary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks HOOK.EDIT or HOOK.UTILITY in the target instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, authentication dependency, or delivery processing failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/hooks/destination/{destinationUuid}": {
+      "get": {
+        "operationId": "hooks_get_hooksDestinationDestinationUuid}",
+        "summary": "List recent deliveries for a destination",
+        "description": "Implements controller.list in the API implementation. The authenticated tenant boundary enforces HOOK.EDIT and owner scoping; destination secrets are accepted write-only and scrubbed from every response. Returns up to 100 deliveries, newest first. Equal timestamps are ordered by delivery UUID. Signed FeraSign payloads and receiver bodies are omitted.",
+        "tags": [
+          "hooks"
+        ],
+        "parameters": [
+          {
+            "name": "destinationUuid",
+            "in": "path",
+            "required": true,
+            "description": "Owner-scoped UUID required by the destinationUuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaque nextCursor returned for this destination and filters.",
+            "schema": {
+              "type": "string",
+              "maxLength": 180
+            }
+          },
+          {
+            "name": "event",
+            "in": "query",
+            "description": "Exact producer event name.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Exact delivery state.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "processing",
+                "complete",
+                "error"
+              ]
+            }
+          },
+          {
+            "name": "correlationId",
+            "in": "query",
+            "description": "Exact correlation UUID. Supported on signed FeraSign destinations.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The documented Hooks handler completed and returned its safe destination, delivery, feature, or processor result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HookDeliveryPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Route identifiers, destination URL, event fields, or validation headers are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session/API key is invalid or the selected destination is disabled or outside the owner boundary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks HOOK.EDIT or HOOK.UTILITY in the target instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped destination or delivery was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, authentication dependency, or delivery processing failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/hooks/{uuid}/replay": {
+      "post": {
+        "operationId": "hooks_post_hooksUuidReplay",
+        "summary": "Replay a completed or failed webhook delivery",
+        "description": "Implements controller.replay in the API implementation. The authenticated tenant boundary enforces HOOK.EDIT and owner scoping; destination secrets are accepted write-only and scrubbed from every response.",
+        "tags": [
+          "hooks"
+        ],
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "description": "Owner-scoped UUID required by the uuid route segment.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Source-traced Hooks command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "destinationUuid": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Optional owner-scoped destination constraint for replay."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The documented Hooks handler completed and returned its safe destination, delivery, feature, or processor result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HookResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Route identifiers, destination URL, event fields, or validation headers are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session/API key is invalid or the selected destination is disabled or outside the owner boundary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks HOOK.EDIT or HOOK.UTILITY in the target instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner-scoped destination or delivery was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, authentication dependency, or delivery processing failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/utility/features": {
+      "get": {
+        "operationId": "hooks_get_utilityFeatures",
+        "summary": "List public FeraHooks feature flags",
+        "description": "Implements controller.features in the API implementation. This public capability lookup returns configured feature flags without exposing destination or credential material.",
+        "tags": [
+          "utility"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented Hooks handler completed and returned its safe destination, delivery, feature, or processor result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HookResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Route identifiers, destination URL, event fields, or validation headers are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, authentication dependency, or delivery processing failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/utility/process": {
+      "get": {
+        "operationId": "hooks_get_utilityProcess",
+        "summary": "Process pending outbound webhook deliveries",
+        "description": "Implements controller.process in the API implementation. The utility worker exchanges its API key for a session, requires HOOK.UTILITY, polls durable deliveries, signs supported events, and records every terminal outcome.",
+        "tags": [
+          "utility"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The documented Hooks handler completed and returned its safe destination, delivery, feature, or processor result.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HookResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Route identifiers, destination URL, event fields, or validation headers are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The session/API key is invalid or the selected destination is disabled or outside the owner boundary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The identity lacks HOOK.EDIT or HOOK.UTILITY in the target instance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Persistence, authentication dependency, or delivery processing failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HooksError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DestinationList": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "ownerUuid",
+          "items",
+          "signedFeraSignEvents"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "ownerUuid": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Destination"
+            }
+          },
+          "signedFeraSignEvents": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            },
+            "description": "Current allowlist for signed FeraSign destinations."
+          }
+        }
+      },
+      "HooksError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false,
+            "description": "Indicates that the Hooks operation failed."
+          },
+          "error": {
+            "type": [
+              "string",
+              "object"
+            ],
+            "description": "Safe controller-normalized failure details."
+          }
+        }
+      },
+      "DestinationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "url"
+        ],
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Optional stable destination UUID for controlled provisioning."
+          },
+          "owner": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Tenant owner UUID; defaults to the authenticated instance."
+          },
+          "ownerUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Alias for owner retained for existing callers."
+          },
+          "name": {
+            "type": "string",
+            "description": "Stable destination name unique within the owner."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "HTTPS delivery target validated against SSRF and redirect restrictions."
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Non-secret static headers merged into outbound delivery."
+          },
+          "supports": {
+            "type": "string",
+            "description": "Destination event-family capability metadata."
+          },
+          "secret": {
+            "type": "string",
+            "writeOnly": true,
+            "description": "HMAC or endpoint secret stored for delivery and never returned."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether queued events may be delivered to this target."
+          },
+          "retries": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Additional attempts after the first delivery attempt."
+          },
+          "delay": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Initial retry delay in milliseconds."
+          },
+          "maximum": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Maximum exponential retry delay in milliseconds."
+          },
+          "transport": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ferasign-signed-v1",
+              null
+            ],
+            "description": "Immutable opt-in to signed, tenant-bound FeraSign delivery."
+          },
+          "signProductInstanceUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Immutable FeraSign allocation UUID required for signed FeraSign transport."
+          },
+          "signKeyId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$",
+            "description": "Public key identifier for keyed FeraSign delivery."
+          }
+        }
+      },
+      "Destination": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable destination UUID."
+          },
+          "ownerUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Tenant owner UUID."
+          },
+          "name": {
+            "type": "string",
+            "description": "Owner-scoped destination name."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Validated delivery URL."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether delivery is active."
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Whether the operation completed."
+          },
+          "transport": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ferasign-signed-v1",
+              null
+            ],
+            "description": "Immutable opt-in to signed, tenant-bound FeraSign delivery."
+          },
+          "signProductInstanceUuid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Immutable FeraSign allocation UUID required for signed FeraSign transport."
+          },
+          "signKeyId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$",
+            "description": "Public key identifier for keyed FeraSign delivery."
+          }
+        }
+      },
+      "HookResult": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the operation completed."
+          },
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Affected destination or delivery UUID."
+          },
+          "processed": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Queued deliveries completed by the processor run."
+          },
+          "errors": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Queued deliveries exhausted or rejected during processing."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HookDelivery"
+            },
+            "description": "Up to 100 newest deliveries for a destination."
+          }
+        }
+      },
+      "HookRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event",
+          "meta"
+        ],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Tenant owner; defaults to authenticated instance."
+          },
+          "event": {
+            "type": "string",
+            "description": "Exact event name used to select signing and destination behavior."
+          },
+          "meta": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Producer-owned event payload serialized for queued delivery."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Owner-scoped destination name when no UUID is supplied."
+          },
+          "destinationUuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Explicit owner-scoped enabled destination UUID."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "maxLength": 255,
+            "description": "Stable producer key; falls back to payload idempotencyKey/eventId."
+          }
+        }
+      },
+      "HookDeliveryPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "items",
+          "nextCursor"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/HookDelivery"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Use this cursor with the same destination and filters to retrieve the next page."
+          }
+        }
+      },
+      "HookDelivery": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "event",
+          "status",
+          "attempts"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable queued delivery UUID."
+          },
+          "event": {
+            "type": "string",
+            "description": "Producer event name."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "processing",
+              "complete",
+              "error"
+            ],
+            "description": "Current durable delivery state."
+          },
+          "idempotencyKey": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Producer key used to correlate duplicate intent."
+          },
+          "replayOfId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Original delivery UUID when manually replayed."
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Delivery attempts made so far."
+          },
+          "lastAttemptAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Time of most recent attempt."
+          },
+          "deliveredAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Time a 2xx response completed delivery."
+          },
+          "responseStatus": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Most recent destination HTTP status."
+          },
+          "responseBody": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1000,
+            "description": "Truncated serialized legacy response. Signed FeraSign deliveries return null."
+          },
+          "lastError": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 1000,
+            "description": "Truncated legacy failure or a sanitized signed FeraSign delivery failure."
+          },
+          "nextAttemptAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Earliest scheduled retry, when set."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation time used for newest-first pagination."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Time when delivery state last changed."
+          },
+          "destination": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "enabled"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string"
+              },
+              "enabled": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "authToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-auth-token",
+        "description": "FeraAuth session JWT used for tenant administration."
+      },
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key",
+        "description": "Utility processor service key requiring HOOK.UTILITY."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "destinations",
+      "description": "Owner-scoped webhook destination configuration, secret handling, and lifecycle administration."
+    },
+    {
+      "name": "hooks",
+      "description": "Durable event queueing, destination delivery history, and immutable replay operations."
+    },
+    {
+      "name": "utility",
+      "description": "Public capability discovery and service-authorized processing of pending deliveries."
+    }
+  ]
+}
+

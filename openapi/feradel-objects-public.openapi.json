@@ -1,0 +1,1097 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FeraObjects API",
+    "version": "1.0.0",
+    "description": "Externally supported public and partner API operations. Authentication and permissions still apply."
+  },
+  "servers": [
+    {
+      "url": "https://objects.feradel.com"
+    }
+  ],
+  "paths": {
+    "/api/v1/countries": {
+      "post": {
+        "operationId": "objects_country_post_1",
+        "summary": "Create or update country create Or Update",
+        "description": "This x-auth-token operation checks EDIT.COUNTRY through FeraAuth and records successful mutations before create Or Update. It is implemented by controller.createOrUpdate at the API implementation.",
+        "tags": [
+          "Countries"
+        ],
+        "parameters": [
+          {
+            "name": "instance",
+            "in": "header",
+            "required": false,
+            "description": "Compatibility instance header decoded into request context. Permission forwarding uses the service's configured FeraObjects instance as the authoritative target.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "country create-or-update fields. Existing composite/key records are updated; otherwise a new row is created.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CountryInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "country mutation completed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Required key/name fields or database values are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, expired, or does not carry the required VIEW/EDIT permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A country code or country/subdivision composite key conflicts with stored reference data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "FeraObjects persistence, FeraAuth permission lookup, or action recording failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "objects_country_get_2",
+        "summary": "Read country get",
+        "description": "This x-auth-token operation checks VIEW.COUNTRY through FeraAuth and records successful mutations before get. It is implemented by controller.get at the API implementation.",
+        "tags": [
+          "Countries"
+        ],
+        "parameters": [
+          {
+            "name": "instance",
+            "in": "header",
+            "required": false,
+            "description": "Compatibility instance header decoded into request context. Permission forwarding uses the service's configured FeraObjects instance as the authoritative target.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching country reference rows are returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountryCollection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, expired, or does not carry the required VIEW/EDIT permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "FeraObjects persistence, FeraAuth permission lookup, or action recording failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/countries/s/{search}": {
+      "get": {
+        "operationId": "objects_country_get_3",
+        "summary": "Read country search",
+        "description": "This x-auth-token operation checks VIEW.COUNTRY through FeraAuth and records successful mutations before search. It is implemented by controller.search at the API implementation.",
+        "tags": [
+          "Countries"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "path",
+            "required": true,
+            "description": "Case-insensitive substring matched across code, name, ISO alpha-3, and numeric code.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "instance",
+            "in": "header",
+            "required": false,
+            "description": "Compatibility instance header decoded into request context. Permission forwarding uses the service's configured FeraObjects instance as the authoritative target.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching country reference rows are returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountryCollection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, expired, or does not carry the required VIEW/EDIT permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "FeraObjects persistence, FeraAuth permission lookup, or action recording failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/countries/c/{code}": {
+      "delete": {
+        "operationId": "objects_country_delete_4",
+        "summary": "Delete country delete",
+        "description": "This x-auth-token operation checks EDIT.COUNTRY through FeraAuth and records successful mutations before delete. It is implemented by controller.delete at the API implementation. The registered path contains code, but the current service consumes the JSON body key; both are documented explicitly rather than silently claiming path-only deletion.",
+        "tags": [
+          "Countries"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "description": "Registered country delete-path code. The implementation currently reads the deletion key from the JSON body; send the same code in both places.",
+            "schema": {
+              "type": "string",
+              "maxLength": 2
+            }
+          },
+          {
+            "name": "instance",
+            "in": "header",
+            "required": false,
+            "description": "Compatibility instance header decoded into request context. Permission forwarding uses the service's configured FeraObjects instance as the authoritative target.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Current implementation deletion key. The body code should equal the registered path code; the service presently uses body values.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "code"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2,
+                    "description": "Country code actually consumed by the delete service."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "country mutation completed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Required key/name fields or database values are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, expired, or does not carry the required VIEW/EDIT permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A country code or country/subdivision composite key conflicts with stored reference data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "FeraObjects persistence, FeraAuth permission lookup, or action recording failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/countries/s": {
+      "get": {
+        "operationId": "objects_country_get_5",
+        "summary": "Read country public",
+        "description": "This anonymous reference-data lookup before public. It is implemented by controller.public at the API implementation. This is the without search callable form of the optional Express search segment.",
+        "tags": [
+          "Countries"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Matching country reference rows are returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountryCollection"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "FeraObjects persistence, FeraAuth permission lookup, or action recording failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/countries/s/{search}": {
+      "get": {
+        "operationId": "objects_country_get_6",
+        "summary": "Read country public",
+        "description": "This anonymous reference-data lookup before public. It is implemented by controller.public at the API implementation. This is the with search callable form of the optional Express search segment.",
+        "tags": [
+          "Countries"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "path",
+            "required": true,
+            "description": "Case-insensitive substring matched across code, name, ISO alpha-3, and numeric code.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching country reference rows are returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountryCollection"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "FeraObjects persistence, FeraAuth permission lookup, or action recording failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/states": {
+      "post": {
+        "operationId": "objects_state_post_7",
+        "summary": "Create or update state create Or Update",
+        "description": "This x-auth-token operation checks EDIT.STATE through FeraAuth and records successful mutations before create Or Update. It is implemented by controller.createOrUpdate at the API implementation.",
+        "tags": [
+          "States"
+        ],
+        "parameters": [
+          {
+            "name": "instance",
+            "in": "header",
+            "required": false,
+            "description": "Compatibility instance header decoded into request context. Permission forwarding uses the service's configured FeraObjects instance as the authoritative target.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "state create-or-update fields. Existing composite/key records are updated; otherwise a new row is created.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "state mutation completed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Required key/name fields or database values are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, expired, or does not carry the required VIEW/EDIT permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A country code or country/subdivision composite key conflicts with stored reference data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "FeraObjects persistence, FeraAuth permission lookup, or action recording failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "objects_state_get_8",
+        "summary": "Read state get",
+        "description": "This x-auth-token operation checks VIEW.STATE through FeraAuth and records successful mutations before get. It is implemented by controller.get at the API implementation.",
+        "tags": [
+          "States"
+        ],
+        "parameters": [
+          {
+            "name": "instance",
+            "in": "header",
+            "required": false,
+            "description": "Compatibility instance header decoded into request context. Permission forwarding uses the service's configured FeraObjects instance as the authoritative target.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching state reference rows are returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StateCollection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, expired, or does not carry the required VIEW/EDIT permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "FeraObjects persistence, FeraAuth permission lookup, or action recording failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/states/s/{search}": {
+      "get": {
+        "operationId": "objects_state_get_9",
+        "summary": "Read state search",
+        "description": "This x-auth-token operation checks VIEW.STATE through FeraAuth and records successful mutations before search. It is implemented by controller.search at the API implementation.",
+        "tags": [
+          "States"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "path",
+            "required": true,
+            "description": "Case-insensitive substring matched across country code, subdivision code, name, and type.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "instance",
+            "in": "header",
+            "required": false,
+            "description": "Compatibility instance header decoded into request context. Permission forwarding uses the service's configured FeraObjects instance as the authoritative target.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching state reference rows are returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StateCollection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, expired, or does not carry the required VIEW/EDIT permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "FeraObjects persistence, FeraAuth permission lookup, or action recording failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/api/v1/states/c/{code}": {
+      "delete": {
+        "operationId": "objects_state_delete_10",
+        "summary": "Delete state delete",
+        "description": "This x-auth-token operation checks EDIT.STATE through FeraAuth and records successful mutations before delete. It is implemented by controller.delete at the API implementation. The registered path contains code, but the current service consumes the JSON body key; both are documented explicitly rather than silently claiming path-only deletion.",
+        "tags": [
+          "States"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "description": "Registered state delete-path code. The implementation currently reads the deletion key from the JSON body; send the same code in both places.",
+            "schema": {
+              "type": "string",
+              "maxLength": 3
+            }
+          },
+          {
+            "name": "instance",
+            "in": "header",
+            "required": false,
+            "description": "Compatibility instance header decoded into request context. Permission forwarding uses the service's configured FeraObjects instance as the authoritative target.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Current implementation deletion key. The body code should equal the registered path code; the service presently uses body values.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "country",
+                  "code"
+                ],
+                "properties": {
+                  "country": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 2,
+                    "description": "Parent country code consumed by the delete service."
+                  },
+                  "code": {
+                    "type": "string",
+                    "maxLength": 3,
+                    "description": "Subdivision code consumed by the delete service."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "state mutation completed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Required key/name fields or database values are invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The x-auth-token is missing, invalid, expired, or does not carry the required VIEW/EDIT permission.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A country code or country/subdivision composite key conflicts with stored reference data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "FeraObjects persistence, FeraAuth permission lookup, or action recording failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "authToken": []
+          }
+        ]
+      }
+    },
+    "/states/s": {
+      "get": {
+        "operationId": "objects_state_get_11",
+        "summary": "Read state public",
+        "description": "This anonymous reference-data lookup before public. It is implemented by controller.public at the API implementation. This is the without search callable form of the optional Express search segment.",
+        "tags": [
+          "States"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Matching state reference rows are returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StateCollection"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "FeraObjects persistence, FeraAuth permission lookup, or action recording failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/states/s/{search}": {
+      "get": {
+        "operationId": "objects_state_get_12",
+        "summary": "Read state public",
+        "description": "This anonymous reference-data lookup before public. It is implemented by controller.public at the API implementation. This is the with search callable form of the optional Express search segment.",
+        "tags": [
+          "States"
+        ],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "path",
+            "required": true,
+            "description": "Case-insensitive substring matched across country code, subdivision code, name, and type.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching state reference rows are returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StateCollection"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "FeraObjects persistence, FeraAuth permission lookup, or action recording failed unexpectedly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CountryInput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Country"
+          }
+        ],
+        "description": "Country fields accepted by create-or-update."
+      },
+      "MutationResult": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "success"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Mutation succeeded."
+          },
+          "country": {
+            "type": "string",
+            "description": "Parent country code for a state result."
+          },
+          "code": {
+            "type": "string",
+            "description": "Country or subdivision key."
+          },
+          "name": {
+            "type": "string",
+            "description": "Updated display name when returned."
+          },
+          "type": {
+            "type": "string",
+            "description": "Updated subdivision type when returned."
+          }
+        }
+      },
+      "ApiError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": false,
+            "description": "Request failed."
+          },
+          "error": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Safe failure message."
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP-oriented status when present."
+              }
+            },
+            "description": "Structured safe validation, permission, persistence, or action-recording failure."
+          }
+        }
+      },
+      "CountryCollection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "items"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Lookup succeeded."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Country"
+            },
+            "description": "Matching countries."
+          }
+        }
+      },
+      "StateInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "country",
+          "name"
+        ],
+        "properties": {
+          "country": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "Parent country code."
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 3,
+            "description": "Subdivision code used with country as the update key."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "Subdivision display name."
+          },
+          "type": {
+            "type": "string",
+            "maxLength": 16,
+            "description": "Subdivision type."
+          }
+        }
+      },
+      "StateCollection": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success",
+          "items"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Lookup succeeded."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/State"
+            },
+            "description": "Matching subdivisions."
+          }
+        }
+      },
+      "Country": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "name"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "Two-character primary country code."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "Country display name."
+          },
+          "isoAlpha3": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 3,
+            "maxLength": 3,
+            "description": "ISO-style alpha-3 code when stored."
+          },
+          "numericCode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 3,
+            "description": "Three-digit reference code retained as text."
+          },
+          "postalCodeFormat": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Human-readable postal-code format hint."
+          },
+          "phoneCode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 3,
+            "description": "International dialing prefix without punctuation."
+          }
+        }
+      },
+      "State": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "uuid",
+          "country",
+          "name"
+        ],
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Generated subdivision UUID."
+          },
+          "country": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 2,
+            "description": "Parent country code."
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 3,
+            "description": "Subdivision code unique with country."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 50,
+            "description": "Subdivision display name."
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16,
+            "description": "Subdivision type such as State, Province, or Territory."
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "authToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-auth-token",
+        "description": "JWT verified locally, then checked through FeraAuth for VIEW.COUNTRY/STATE or EDIT.COUNTRY/STATE against the configured FeraObjects instance."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Countries",
+      "description": "Country reference administration and public lookup."
+    },
+    {
+      "name": "States",
+      "description": "State/province reference administration and public lookup."
+    }
+  ]
+}
+

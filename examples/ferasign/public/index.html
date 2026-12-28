@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FeraSign Custom Integration Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="shell masthead">
+    <div>
+      <p class="eyebrow">FeraSign API v1 · public reference application</p>
+      <h1>Custom integration demo</h1>
+      <p class="lede">Example CRM owns customers and business records. FeraSign owns templates, signature requests, signing sessions, and completed documents.</p>
+    </div>
+    <span class="license-pill">FeraSign license only</span>
+  </header>
+
+  <main class="shell">
+    <nav class="tabs" aria-label="Demo areas">
+      <button class="tab active" data-tab="records">Records</button>
+      <button class="tab" data-tab="requests">Signature Requests</button>
+      <button class="tab" data-tab="templates">Templates</button>
+      <button class="tab" data-tab="developer">Developer</button>
+    </nav>
+
+    <section class="panel tab-panel active" id="tab-records">
+      <div class="section-heading"><div><p class="eyebrow">Foreign application</p><h2>Choose an Example CRM record</h2></div><span class="step">1 · 4</span></div>
+      <p class="muted">These records stay in the fictional CRM. Only the mapped values and external reference cross the integration boundary.</p>
+      <div id="records" class="record-grid"></div>
+      <div id="request-builder" class="builder hidden">
+        <div class="section-heading"><div><p class="eyebrow">FeraSign integration layer</p><h2>Create a signature request</h2></div><button class="button ghost" id="close-builder">Close</button></div>
+        <div id="selected-record" class="selected-record"></div>
+        <div class="form-grid">
+          <label>FeraSign template<select id="template-select"><option value="">Loading templates…</option></select></label>
+          <label>Signer role mapping<div id="role-mappings" class="role-list"><span class="muted">Choose a template to load its roles.</span></div></label>
+        </div>
+        <div class="mapping-preview"><div class="section-heading"><div><p class="eyebrow">Foreign data → FeraSign fields</p><h3>Request field values</h3></div><span class="badge">read-only example mapping</span></div><div id="field-mapping"></div></div>
+        <details class="api-details"><summary>View API request</summary><pre id="request-preview">Select a template and role.</pre></details>
+        <div id="builder-error" class="alert error hidden"></div>
+        <button class="button primary" id="create-request">Create Signature Request</button>
+      </div>
+    </section>
+
+    <section class="panel tab-panel" id="tab-requests">
+      <div class="section-heading"><div><p class="eyebrow">FeraSign is authoritative</p><h2>Signature requests</h2></div><button class="button ghost" id="refresh-requests">Refresh</button></div>
+      <div id="requests" class="request-list"></div>
+      <div id="request-detail" class="detail hidden"></div>
+    </section>
+
+    <section class="panel tab-panel" id="tab-templates">
+      <div class="section-heading"><div><p class="eyebrow">Retrieved from FeraSign</p><h2>Available templates</h2></div><button class="button ghost" id="refresh-templates">Refresh</button></div>
+      <p class="muted">The list is never hardcoded. Template roles and named fields are read from FeraSign preparation metadata.</p>
+      <div id="templates" class="template-list"></div>
+    </section>
+
+    <section class="panel tab-panel" id="tab-developer">
+      <div class="section-heading"><div><p class="eyebrow">Learn by inspecting the integration</p><h2>Developer view</h2></div><span class="badge">secrets redacted</span></div>
+      <div class="architecture"><div>Example CRM<br><small>people · records · local IDs</small></div><span>→</span><div>Integration layer<br><small>mapping · persistence · polling</small></div><span>→</span><div>FeraSign API v1<br><small>templates · requests · documents</small></div></div>
+      <div class="callout"><strong>Ownership boundary</strong><br><code>record-2001</code> is owned by Example CRM. <code>fsr_…</code> (the FeraSign request UUID) is authoritative for signing status and completed documents. The local integration record stores the association.</div>
+      <h3>Last API calls</h3><pre id="traces" class="trace-view">No API calls yet.</pre>
+      <p class="muted">This sample uses API v1 modules under <code>src/ferasign/v1/</code>. See the README and docs for authentication, mapping, polling, and production hardening.</p>
+    </section>
+  </main>
+  <footer class="shell footer"><span>FeraSign Custom Integration Demo · validated 2026-08-08</span><a href="https://github.com/feradelinc" rel="noreferrer">Public reference example</a></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

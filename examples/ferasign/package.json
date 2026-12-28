@@ -1,0 +1,20 @@
+{
+  "name": "ferasign-custom-integration-demo",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Public reference application for integrating a fictional CRM with FeraSign API v1.",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

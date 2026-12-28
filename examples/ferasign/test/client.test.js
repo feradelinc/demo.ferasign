@@ -43,3 +43,37 @@ test("v1 client authenticates and calls template/request/document operations", a
   assert.equal(document.contentType, "application/pdf");
   assert.equal(Buffer.from(document.data).toString(), "%PDF-test");
 });
+
+test("approval and verification keep credentials scoped and sensitive bodies out of tracing", async t => {
+  const calls = [], traces = [];
+  const api = http.createServer(async (req, res) => {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    calls.push({ path: req.url, auth: req.headers["x-auth-token"], data: chunks.length ? JSON.parse(Buffer.concat(chunks)) : null });
+    res.setHeader("content-type", "application/json");
+    if (req.url.includes("/send-manifest")) res.end(JSON.stringify({ digest: "approved-digest", manifest: { recipientEmail: "private@example.test" } }));
+    else if (req.url.endsWith("/send-approval")) res.end(JSON.stringify({ approvalToken: "protected-approval-token" }));
+    else if (req.url.endsWith("/verification")) res.end(JSON.stringify({ status: "verified" }));
+    else res.end(JSON.stringify({ success: true, request: { status: "sent" } }));
+  });
+  await new Promise(resolve => api.listen(0, "127.0.0.1", resolve));
+  t.after(() => api.close());
+  const client = new FeraSignClient({ apiUrl: `http://127.0.0.1:${api.address().port}`, sessionToken: "user-session", instance: "sign", onTrace: trace => traces.push(trace) });
+  await assert.rejects(client.approveDispatch("request-1", "digest"), { status: 400 });
+  assert.equal(calls.length, 0);
+  const { digest } = await client.reviewDispatch("request-1");
+  const { approvalToken } = await client.approveDispatch("request-1", digest, { approved: true });
+  assert.equal((await client.sendApprovedRequest("request-1", approvalToken)).request.status, "sent");
+  assert.equal((await client.verifyExecutedDocument("reference", digest)).status, "verified");
+  assert.deepEqual(calls.map(call => call.auth), ["user-session", "user-session", "user-session", undefined]);
+  assert.deepEqual(calls[2].data, { approvalToken });
+  assert.deepEqual(calls[3].data, { reference: "reference", sha256: digest });
+  assert(!JSON.stringify(traces).includes("private@example.test"));
+  assert(!JSON.stringify(traces).includes(approvalToken));
+  const dispatcherUuid = "11111111-1111-4111-8111-111111111111";
+  await client.reviewDispatch("request-1", { dispatcherUuid });
+  await client.approveDispatch("request-1", digest, { approved: true, dispatcherUuid });
+  assert.equal(new URL(calls[4].path, "https://sign.example.test").searchParams.get("dispatcherUuid"), dispatcherUuid);
+  assert.deepEqual(calls[5].data, { approved: true, digest, dispatcherUuid });
+  assert(!JSON.stringify(traces).includes(dispatcherUuid));
+});

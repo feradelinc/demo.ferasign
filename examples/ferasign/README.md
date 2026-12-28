@@ -58,6 +58,10 @@ The current FeraSign API authenticates with an API key at `/api/v1/auth`, then u
 
 ## Setup
 
+The v1 client also exposes dispatch review and approval for feature-enabled Sign environments. Supply a current user `sessionToken` when using `reviewDispatch`, present its manifest to the sender, and pass an explicit `{ approved: true }` only after the sender confirms that exact digest. Pass the returned credential to `sendApprovedRequest`. The API safely reconciles a repeated accepted credential. Keep the provider workflow on the first-party approval page when the sender is using an MCP tool.
+
+`previewTemplateAnchors` reads candidate placements and warnings without writing fields. `verifyExecutedDocument` sends a locally computed SHA-256 digest and completed document version reference with no account credentials or document bytes.
+
 ```bash
 cp .env.example .env
 npm install

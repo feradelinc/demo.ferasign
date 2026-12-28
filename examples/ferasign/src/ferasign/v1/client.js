@@ -22,12 +22,13 @@ function redact(value) {
 }
 
 class FeraSignClient {
-  constructor({ apiUrl, authUrl, apiKey, instance, onTrace = () => {} } = {}) {
+  constructor({ apiUrl, authUrl, apiKey, instance, sessionToken, onTrace = () => {} } = {}) {
     this.apiUrl = cleanUrl(apiUrl);
     this.authUrl = cleanUrl(authUrl || apiUrl);
     this.apiKey = apiKey;
     this.instance = instance;
-    this.token = null;
+    this.token = sessionToken || null;
+    this.userSession = Boolean(sessionToken);
     this.onTrace = onTrace;
   }
 
@@ -49,8 +50,11 @@ class FeraSignClient {
     }
   }
 
-  async request(method, requestPath, { data, params, responseType, retry = false } = {}) {
-    if (!this.token) await this.authenticate();
+  async request(method, requestPath, { data, params, responseType, retry = false, anonymous = false, privateData = false } = {}) {
+    if (!anonymous && !this.token) {
+      if (this.userSession) throw new FeraSignError("The user's FeraAuth session expired.", { status: 401 });
+      await this.authenticate();
+    }
     const url = `${this.apiUrl}${requestPath}`;
     const config = {
       method,
@@ -59,7 +63,8 @@ class FeraSignClient {
       data,
       responseType,
       timeout: 30000,
-      headers: { "x-auth-token": this.token, instance: this.instance },
+      headers: anonymous ? {} : { "x-auth-token": this.token, instance: this.instance },
+      ...(anonymous || privateData ? { maxRedirects: 0 } : {}),
       validateStatus: () => true,
     };
     let response;
@@ -71,16 +76,16 @@ class FeraSignClient {
     this.trace({
       method,
       path: requestPath,
-      request: data || params || null,
-      response: responseType === "arraybuffer"
+      request: privateData ? null : data || params || null,
+      response: privateData ? { status: response.status } : responseType === "arraybuffer"
         ? { bytes: response.data?.byteLength || 0, contentType: response.headers["content-type"] || null }
         : response.data,
     });
-    if (response.status === 401) {
+    if (response.status === 401 && !anonymous) {
       this.token = null;
-      if (retry) throw this.normalizeError({ response }, "FeraSign authentication expired.", "ferasign_authentication_expired");
+      if (retry || this.userSession) throw this.normalizeError({ response }, "FeraSign authentication expired.", "ferasign_authentication_expired");
       await this.authenticate();
-      return this.request(method, requestPath, { data, params, responseType, retry: true });
+      return this.request(method, requestPath, { data, params, responseType, privateData, retry: true });
     }
     if (response.status < 200 || response.status >= 300) {
       throw this.normalizeError({ response }, "FeraSign API request failed.", "ferasign_api_error");
@@ -142,6 +147,89 @@ class FeraSignClient {
 
   async sendRequest(requestId) {
     const response = await this.request("POST", `/api/v1/signature/envelopes/${encodeURIComponent(requestId)}/send`, { data: {} });
+    return response.data;
+  }
+
+  async reviewDispatch(requestId, { dispatcherUuid } = {}) {
+    const response = await this.request("GET", `/api/v1/signature/envelopes/${encodeURIComponent(requestId)}/send-manifest`, {
+      params: dispatcherUuid ? { dispatcherUuid } : undefined, privateData: true,
+    });
+    return response.data;
+  }
+
+  async generateDraftDocument(requestId, operationId, generatedDocument) {
+    const response = await this.request("POST", `/api/v1/signature/envelopes/${encodeURIComponent(requestId)}/documents`, {
+      data: { operationId, generatedDocument }, privateData: true,
+    });
+    return response.data?.item;
+  }
+
+  async createLinkedDraft(requestId, operationId, mode) {
+    const response = await this.request("POST", `/api/v1/signature/envelopes/${encodeURIComponent(requestId)}/duplicate`, {
+      data: { operationId, mode }, privateData: true,
+    });
+    return response.data;
+  }
+
+  async scheduleApprovedDraft(requestId, proposal) {
+    if (proposal?.approved !== true) throw new FeraSignError("Explicit approval of the reviewed manifest and send time is required.", { status: 400 });
+    const response = await this.request("PUT", `/api/v1/signature/envelopes/${encodeURIComponent(requestId)}/schedule`, { data: proposal, privateData: true });
+    return response.data;
+  }
+
+  async getDispatchSchedule(requestId) {
+    const response = await this.request("GET", `/api/v1/signature/envelopes/${encodeURIComponent(requestId)}/schedule`, { privateData: true });
+    return response.data?.item;
+  }
+
+  async cancelDispatchSchedule(requestId) {
+    const response = await this.request("DELETE", `/api/v1/signature/envelopes/${encodeURIComponent(requestId)}/schedule`, { privateData: true });
+    return response.data?.item;
+  }
+
+  async approveDispatch(requestId, digest, { approved, dispatcherUuid } = {}) {
+    if (approved !== true) throw new FeraSignError("Explicit approval of the reviewed manifest is required.", { status: 400 });
+    const response = await this.request("POST", `/api/v1/signature/envelopes/${encodeURIComponent(requestId)}/send-approval`, {
+      data: { digest, approved, ...(dispatcherUuid ? { dispatcherUuid } : {}) }, privateData: true,
+    });
+    return response.data;
+  }
+
+  async sendApprovedRequest(requestId, approvalToken) {
+    const response = await this.request("POST", `/api/v1/signature/envelopes/${encodeURIComponent(requestId)}/send`, {
+      data: { approvalToken }, privateData: true,
+    });
+    return response.data;
+  }
+
+  async reviewDispatchBatch(batchId, items) {
+    const response = await this.request("POST", "/api/v1/signature/bulk/dispatch-approved", { data: { batchId, items, reviewOnly: true }, privateData: true });
+    return response.data;
+  }
+
+  async sendApprovedBatch(batchId, items, { approved, reviewDigest } = {}) {
+    const response = await this.request("POST", "/api/v1/signature/bulk/dispatch-approved", {
+      data: { batchId, items, ...(approved !== undefined ? { approved } : {}), ...(reviewDigest !== undefined ? { reviewDigest } : {}) }, privateData: true,
+    });
+    return response.data;
+  }
+
+  async getApprovedBatchStatus(batchId) {
+    const response = await this.request("GET", `/api/v1/signature/bulk/${encodeURIComponent(batchId)}`, { privateData: true });
+    return response.data;
+  }
+
+  async previewTemplateAnchors(requestId, documentId, signatureTemplate, recipientsByKey = {}) {
+    const response = await this.request("POST", `/api/v1/signature/envelopes/${encodeURIComponent(requestId)}/documents/${encodeURIComponent(documentId)}/resolve-template-anchors`, {
+      data: { signatureTemplate, recipientsByKey, previewOnly: true }, privateData: true,
+    });
+    return response.data;
+  }
+
+  async verifyExecutedDocument(reference, sha256) {
+    const response = await this.request("POST", "/api/v1/public/sign/verification", {
+      data: { reference, sha256 }, anonymous: true, privateData: true,
+    });
     return response.data;
   }
 
